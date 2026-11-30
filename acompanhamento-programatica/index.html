@@ -47,6 +47,8 @@
   .h-sub{ color:#aab0c8; font-size:11px; margin-top:3px; }
   .status-list{ display:flex; flex-direction:column; gap:6px; align-items:flex-end; }
 .badge.badge-on{ background:#e8f5e9; color:#2e7d32; }
+.badge.badge-off{ background:#fff3cd; color:#8a6d00; }
+  .obs-line{ font-size:10.5px; color:#666; margin:8px 2px 0; line-height:1.5; }
   .upd-tag{ display:inline-block; margin:8px 0 2px; padding:3px 11px; border-radius:20px; font-size:10px; font-weight:600; }
   .upd-old{ background:#fff3cd; color:#8a6d00; border:1px solid #f1dfa0; }
   .upd-ok{ background:#e8f5e9; color:#2e7d32; border:1px solid #c5e1c8; }
@@ -145,6 +147,12 @@
   .empty-state-icon{ font-size:32px; margin-bottom:10px; }
   .empty-state-title{ font-size:13px; font-weight:700; color:var(--ink); margin-bottom:6px; }
   .empty-state-sub{ font-size:11px; max-width:420px; margin:0 auto; line-height:1.5; }
+  .tag-bf{ display:inline-block; padding:2px 9px; border-radius:10px; font-size:10px; font-weight:700; white-space:nowrap; }
+  .tag-lp{ background:#1a73e8; color:#fff; }
+  tbody tr.row-lp td{ background:#eaf2ff !important; }
+  tbody tr.row-lp td:first-child{ box-shadow:inset 4px 0 0 #1a73e8; }
+  .closed-banner{ background:#b71c1c; color:#fff; padding:10px 24px; font-size:12px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .closed-banner .cb-tag{ background:#fff; color:#b71c1c; font-weight:800; font-size:11px; letter-spacing:1px; padding:3px 12px; border-radius:4px; }
 </style>
 </head>
 <body>
@@ -160,28 +168,30 @@
       </div>
     </div>
     <div class="status-list">
-      <div class="badge badge-on">🟢 Programática · em andamento · veiculação desde 02/10/2026 (dados até 14/11)</div>
+      <div class="badge badge-off">🟡 Programática · mídia fechada · veiculação 02/10 a 21/11/2026</div>
     </div>
   </div>
 
+  <div class="closed-banner"><span class="cb-tag">CAMPANHA ENCERRADA</span><span>Programática veiculada de 02/10 a 21/11/2026 · dados fechados</span></div>
+
   <div class="tabpanel active" id="panel-prog">
 
-    <div class="section-title">OVERVIEW <span class="st-period">02/10 a 14/11/2026</span></div>
+    <div class="section-title">OVERVIEW <span class="st-period">02/10 a 21/11/2026</span></div>
     <div class="content">
       <a class="btn-report" href="https://portal.publya.com/report/campaign/super-vale/v2/57c72dd5-c0bd-4b78-9c51-ba9403eb8dc2" target="_blank" rel="noopener">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3H4a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1v-5"/><path d="M12 3h5v5"/><path d="M8.5 11.5L17 3"/></svg>
         Ver relatório detalhado na Publya
       </a>
       <div class="kpi-grid g5">
-        <div class="kpi accent-prog"><div class="kpi-label">Investimento</div><div class="kpi-value">R$ 8.803</div><div class="kpi-note">Publya</div></div>
-        <div class="kpi accent-prog"><div class="kpi-label">Cliques</div><div class="kpi-value">8.372</div></div>
-        <div class="kpi accent-prog"><div class="kpi-label">Impressões</div><div class="kpi-value">1.313.258</div></div>
-        <div class="kpi accent-prog"><div class="kpi-label">CPM</div><div class="kpi-value">R$ 6,70</div><div class="kpi-note">Investimento / Impressões × 1.000</div></div>
-        <div class="kpi accent-prog"><div class="kpi-label">CPC</div><div class="kpi-value">R$ 1,05</div></div>
-        <div class="kpi accent-prog"><div class="kpi-label">CTR</div><div class="kpi-value">0,64%</div></div>
-        <div class="kpi accent-prog"><div class="kpi-label">Sessões</div><div class="kpi-value">3.019</div><div class="kpi-note">GA4</div></div>
-        <div class="kpi accent-prog"><div class="kpi-label">Custo por Visita</div><div class="kpi-value">R$ 2,92</div><div class="kpi-note">Investimento / Sessões</div></div>
-        <div class="kpi accent-prog"><div class="kpi-label">Taxa de Engajamento</div><div class="kpi-value">12,2%</div><div class="kpi-note">GA4</div></div>
+        <div class="kpi accent-prog"><div class="kpi-label">Investimento</div><div class="kpi-value">R$ 10.061</div><div class="kpi-note">Publya</div></div>
+        <div class="kpi accent-prog"><div class="kpi-label">Cliques</div><div class="kpi-value">8.778</div></div>
+        <div class="kpi accent-prog"><div class="kpi-label">Impressões</div><div class="kpi-value">1.547.058</div></div>
+        <div class="kpi accent-prog"><div class="kpi-label">CPM</div><div class="kpi-value">R$ 6,50</div><div class="kpi-note">Investimento / Impressões × 1.000</div></div>
+        <div class="kpi accent-prog"><div class="kpi-label">CPC</div><div class="kpi-value">R$ 1,15</div></div>
+        <div class="kpi accent-prog"><div class="kpi-label">CTR</div><div class="kpi-value">0,57%</div></div>
+        <div class="kpi accent-prog"><div class="kpi-label">Sessões</div><div class="kpi-value">3.278</div><div class="kpi-note">GA4 · site + LP</div></div>
+        <div class="kpi accent-prog"><div class="kpi-label">Custo por Visita</div><div class="kpi-value">R$ 3,07</div><div class="kpi-note">Investimento / Sessões</div></div>
+        <div class="kpi accent-prog"><div class="kpi-label">Taxa de Engajamento</div><div class="kpi-value">13,3%</div><div class="kpi-note">GA4 · site + LP</div></div>
       </div>
     </div>
 
@@ -213,41 +223,48 @@
 <tr>
               <td>Edição 449</td><td>18/10/2026</td><td>11/10 a 17/10</td>
               <td class="num">R$ 1.258,21</td><td class="num">2.775</td><td class="num">164.885</td><td class="num">R$ 7,63</td>
-              <td class="num">R$ 0,45</td><td class="num">1,68%</td><td class="num">262</td><td class="num">R$ 4,80</td><td class="num">17,9%</td>
+              <td class="num">R$ 0,45</td><td class="num">1,68%</td><td class="num">264</td><td class="num">R$ 4,77</td><td class="num">18,6%</td>
             </tr>
-            <tr><td>Edição 450</td><td>25/10/2026</td><td>18/10 a 24/10</td><td class="num">R$ 1.002,56</td><td class="num">1.521</td><td class="num">153.600</td><td class="num">R$ 6,53</td><td class="num">R$ 0,66</td><td class="num">0,99%</td><td class="num">204</td><td class="num">R$ 4,91</td><td class="num">16,7%</td></tr>
-            <tr><td>Edição 451</td><td>01/11/2026</td><td>25/10 a 31/10</td><td class="num">R$ 1.250,78</td><td class="num">632</td><td class="num">236.700</td><td class="num">R$ 5,28</td><td class="num">R$ 1,98</td><td class="num">0,27%</td><td class="num">248</td><td class="num">R$ 5,04</td><td class="num">10,5%</td></tr>
-            <tr><td>Edição 452</td><td>08/11/2026</td><td>01/11 a 07/11</td><td class="num">R$ 1.252,70</td><td class="num">831</td><td class="num">236.670</td><td class="num">R$ 5,29</td><td class="num">R$ 1,51</td><td class="num">0,35%</td><td class="num">219</td><td class="num">R$ 5,72</td><td class="num">11,4%</td></tr>
-            <tr><td>Edição 453</td><td>15/11/2026</td><td>08/11 a 14/11</td><td class="num">R$ 1.259,23</td><td class="num">474</td><td class="num">232.966</td><td class="num">R$ 5,41</td><td class="num">R$ 2,66</td><td class="num">0,20%</td><td class="num">300</td><td class="num">R$ 4,20</td><td class="num">18,0%</td></tr>
+            <tr><td>Edição 450</td><td>25/10/2026</td><td>18/10 a 24/10</td><td class="num">R$ 1.002,56</td><td class="num">1.521</td><td class="num">153.600</td><td class="num">R$ 6,53</td><td class="num">R$ 0,66</td><td class="num">0,99%</td><td class="num">210</td><td class="num">R$ 4,77</td><td class="num">18,1%</td></tr>
+            <tr><td>Edição 451</td><td>01/11/2026</td><td>25/10 a 31/10</td><td class="num">R$ 1.250,78</td><td class="num">632</td><td class="num">236.700</td><td class="num">R$ 5,28</td><td class="num">R$ 1,98</td><td class="num">0,27%</td><td class="num">266</td><td class="num">R$ 4,70</td><td class="num">13,5%</td></tr>
+            <tr><td>Edição 452</td><td>08/11/2026</td><td>01/11 a 07/11</td><td class="num">R$ 1.252,70</td><td class="num">831</td><td class="num">236.670</td><td class="num">R$ 5,29</td><td class="num">R$ 1,51</td><td class="num">0,35%</td><td class="num">225</td><td class="num">R$ 5,57</td><td class="num">12,9%</td></tr>
+            <tr><td>Edição 453</td><td>15/11/2026</td><td>08/11 a 14/11</td><td class="num">R$ 1.259,23</td><td class="num">474</td><td class="num">232.966</td><td class="num">R$ 5,41</td><td class="num">R$ 2,66</td><td class="num">0,20%</td><td class="num">306</td><td class="num">R$ 4,12</td><td class="num">19,3%</td></tr>
+<tr><td>Edição 454</td><td>22/11/2026</td><td>15/11 a 21/11</td><td class="num">R$ 1.258,50</td><td class="num">406</td><td class="num">233.800</td><td class="num">R$ 5,38</td><td class="num">R$ 3,10</td><td class="num">0,17%</td><td class="num">221</td><td class="num">R$ 5,69</td><td class="num">19,0%</td></tr>
           </tbody>
           <tbody>
-            <tr class="tfoot-row"><td>Total</td><td></td><td>02/10 a 14/11</td><td class="num">R$ 8.802,79</td><td class="num">8.372</td><td class="num">1.313.258</td><td class="num">R$ 6,70</td><td class="num">R$ 1,05</td><td class="num">0,64%</td><td class="num">3.019</td><td class="num">R$ 2,92</td><td class="num">12,2%</td></tr>
+            <tr class="tfoot-row"><td>Total</td><td></td><td>02/10 a 21/11</td><td class="num">R$ 10.061,29</td><td class="num">8.778</td><td class="num">1.547.058</td><td class="num">R$ 6,50</td><td class="num">R$ 1,15</td><td class="num">0,57%</td><td class="num">3.278</td><td class="num">R$ 3,07</td><td class="num">13,3%</td></tr>
           </tbody>
         </table>
+      <div class="obs-line">Campanha encerrada por motivos de limitação da entrega dos criativos de premiação (observação da planilha da Publya). Dados fechados até 21/11/2026. A campanha de Black Friday não foi liberada na plataforma. As visitas da edição incluem o site e a LP.</div>
       </div>
     </div>
 
-    <div class="section-title">TRÁFEGO POR CAMPANHA <span class="st-period">02/10 a 14/11/2026</span></div>
+    <div class="section-title">TRÁFEGO POR CAMPANHA <span class="st-period">02/10 a 21/11/2026</span></div>
     <div class="content">
       <div class="table-scroll">
         <table>
           <thead><tr><th>Campanha</th><th class="num">Sessões</th><th class="num">Tx. Engajamento</th><th class="num">Pageviews</th></tr></thead>
           <tbody>
-            <tr><td>instititucional_sua-sorte</td><td class="num">2.113</td><td class="num">15,4%</td><td class="num">2.286</td></tr>
-            <tr><td>ed-447-premiacao-v2</td><td class="num">362</td><td class="num">2,8%</td><td class="num">370</td></tr>
-            <tr><td>ed-447-premiacao</td><td class="num">261</td><td class="num">2,7%</td><td class="num">263</td></tr>
-            <tr><td>ed-448-premiacao</td><td class="num">146</td><td class="num">10,3%</td><td class="num">161</td></tr>
-            <tr><td>ed-449-premiacao</td><td class="num">25</td><td class="num">4,0%</td><td class="num">26</td></tr>
-            <tr><td>ed-449-premiacao-v2</td><td class="num">24</td><td class="num">0,0%</td><td class="num">24</td></tr>
-            <tr><td>ed-450-premiacao</td><td class="num">22</td><td class="num">9,1%</td><td class="num">26</td></tr>
-            <tr><td>ed-450-premiacao-v2</td><td class="num">30</td><td class="num">6,7%</td><td class="num">30</td></tr>
-            <tr><td>instititucional_08-10_outubro-rosa</td><td class="num">30</td><td class="num">16,7%</td><td class="num">40</td></tr>
-            <tr><td>instititucional_01-11_novembro-azul</td><td class="num">6</td><td class="num">16,7%</td><td class="num">6</td></tr>
+<tr><td>instititucional_sua-sorte</td><td class="num">2.331</td><td class="num">15,6%</td><td class="num">2.520</td></tr>
+<tr><td>ed-447-premiacao-v2</td><td class="num">362</td><td class="num">2,8%</td><td class="num">370</td></tr>
+<tr><td>ed-447-premiacao</td><td class="num">261</td><td class="num">2,7%</td><td class="num">263</td></tr>
+<tr><td>ed-448-premiacao</td><td class="num">146</td><td class="num">10,3%</td><td class="num">161</td></tr>
+<tr class="row-lp"><td>ed-449-premiacao <span class="tag-bf tag-lp">LP + Site</span></td><td class="num">29</td><td class="num">17,2%</td><td class="num">33</td></tr>
+<tr><td>ed-449-premiacao-v2</td><td class="num">24</td><td class="num">0,0%</td><td class="num">24</td></tr>
+<tr class="row-lp"><td>ed-450-premiacao <span class="tag-bf tag-lp">LP + Site</span></td><td class="num">30</td><td class="num">26,7%</td><td class="num">35</td></tr>
+<tr class="row-lp"><td>ed-450-premiacao-v2 <span class="tag-bf tag-lp">LP + Site</span></td><td class="num">31</td><td class="num">9,7%</td><td class="num">32</td></tr>
+<tr><td>instititucional_08-10_outubro-rosa</td><td class="num">30</td><td class="num">16,7%</td><td class="num">40</td></tr>
+<tr><td>instititucional_01-11_novembro-azul</td><td class="num">6</td><td class="num">16,7%</td><td class="num">6</td></tr>
+<tr class="row-lp"><td>ed-451-premiacao <span class="tag-bf tag-lp">LP</span></td><td class="num">20</td><td class="num">65,0%</td><td class="num">36</td></tr>
+<tr class="row-lp"><td>ed-452-premiacao <span class="tag-bf tag-lp">LP</span></td><td class="num">3</td><td class="num">0,0%</td><td class="num">3</td></tr>
+<tr class="row-lp"><td>ed-453-premiacao <span class="tag-bf tag-lp">LP</span></td><td class="num">2</td><td class="num">50,0%</td><td class="num">4</td></tr>
+<tr class="row-lp"><td>ed-455-black-friday <span class="tag-bf tag-lp">LP</span></td><td class="num">3</td><td class="num">100,0%</td><td class="num">6</td></tr>
           </tbody>
           <tbody>
-            <tr class="tfoot-row"><td>Total</td><td class="num">3.019</td><td class="num">12,2%</td><td class="num">3.232</td></tr>
+            <tr class="tfoot-row"><td>Total</td><td class="num">3.278</td><td class="num">13,3%</td><td class="num">3.533</td></tr>
           </tbody>
         </table>
+      <div class="obs-line">Linhas com a etiqueta <b>LP</b> vêm do GA4 da LP (quemsomos.supervalemg.com.br) e <b>LP + Site</b> somam a mesma campanha nos dois perfis. As demais linhas vêm do GA4 do site (super-vale-fb7aa). Período: 02/10 a 21/11.</div>
       </div>
     </div>
 
@@ -272,7 +289,7 @@
           <tbody id="tbodyCitiesProg"></tbody>
         </table>
       </div>
-      <div class="upd-tag upd-ok">✓ Regiões: dados atualizados até 09/11/2026</div>
+      <div class="upd-tag upd-old">⚠ Regiões: dados atualizados até 09/11/2026 · aguardando nova planilha</div>
     </div>
 
     <div class="section-title">PEÇAS DE EXEMPLO</div>

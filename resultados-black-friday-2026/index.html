@@ -120,9 +120,8 @@ window.BF = {praca: 'SV'};
 .bf-semtag{color:var(--color-fg-muted);font-style:italic}
 .bf-nota-semtag{margin:var(--cds-gap-sm) 0 0}
 .bf-modos{margin-top:calc(-1 * var(--cds-gap-md))}
-.bf-wrap:not(.bf-modo-aq) #aquecimento{display:none}
-.bf-wrap.bf-modo-aq > :not(.bf-head):not(#pracas):not(#modos):not(#aquecimento){display:none !important}
-.bf-wrap.bf-modo-aq #resumo{display:none}
+:root:not(.bf-modo-aq) #aquecimento{display:none}
+.bf-modo-aq #resumo,.bf-modo-aq #referencias,.bf-modo-aq #cartoes,.bf-modo-aq #metas,.bf-modo-aq #vendas-dia,.bf-modo-aq #tabela-dia,.bf-modo-aq #midia-crm-dia,.bf-modo-aq #origem-vendas,.bf-modo-aq #sessoes-origem,.bf-modo-aq #crm,.bf-modo-aq #midia-canais,.bf-modo-aq #criativos,.bf-modo-aq .bf-pecas,.bf-modo-aq #notas{display:none !important}
 #aquecimento{display:flex;flex-direction:column;gap:var(--cds-gap-xl)}
 .bf-aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--cds-gap-md)}
 .bf-aq-num{font-family:var(--font-anthropic-serif);font-size:30px;line-height:1.1;margin:0}
@@ -818,7 +817,7 @@ document.querySelectorAll('#pracas button').forEach((btn) => {
   });
 });
 BF.setModo = (m) => {
-  document.querySelectorAll('.bf-wrap').forEach((w) => w.classList.toggle('bf-modo-aq', m === 'aq'));
+  document.documentElement.classList.toggle('bf-modo-aq', m === 'aq');
   document.querySelectorAll('#modos button').forEach((b) => b.setAttribute('aria-pressed', b.getAttribute('data-modo') === m ? 'true' : 'false'));
 };
 document.querySelectorAll('#modos button').forEach((btn) => btn.addEventListener('click', () => { BF.setModo(btn.getAttribute('data-modo')); dash.draw('aquec'); }));

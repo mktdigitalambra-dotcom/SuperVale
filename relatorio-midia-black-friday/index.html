@@ -871,7 +871,7 @@ table.tq tr.tot td{background:#f1f1ec!important;border-top:2px solid rgba(0,0,0,
    ===================================================================== */
 const CONFIG = {
   titulo: 'Black Friday 2026',
-  atualizadoEm: '2026-12-01'    // Esquenta fechado em 21/11; Black Friday com mídia até 25/11 (parcial) e BI até 24/11
+  atualizadoEm: '2026-12-01'    // Esquenta fechado em 21/11; Black Friday fechada (22–28/11)
 };
 
 // Plataformas disponíveis. "imposto" é aplicado sobre o investimento quando o
@@ -2281,7 +2281,7 @@ function renderDayTabs() {
     const temAlc = dates.some(d => ok(alc[d]));
     setEmpty('wSvAlc', !temAlc);
     if (temAlc) lineChart('sv_alc', dates, dates.map(d => ok(alc[d]) ? alc[d] : null), false, cor);
-    $('#platDayHint').innerHTML = 'Mídia sem venda atribuída na Black: os resultados são de mídia (impressões, cliques e alcance). UOL e Programática com relatório até 25/11.';
+    $('#platDayHint').innerHTML = 'Mídia sem venda atribuída na Black: os resultados são de mídia (impressões, cliques e alcance). Programática sem quebra diária de 25 a 28/11: esses dias entram nos totais, não no gráfico.';
     return;
   }
   if (msg || !window.Chart) return;

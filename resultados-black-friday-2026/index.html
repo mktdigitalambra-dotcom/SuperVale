@@ -132,6 +132,8 @@ window.BF = {praca: 'SV'};
 .bf-aq-com p:last-child{margin-bottom:0}
 .bf-aq-fig{margin:var(--cds-gap-md) 0 0;display:flex;flex-direction:column;gap:var(--cds-gap-xs);align-items:flex-start}
 .bf-aq-fig img{width:260px;max-width:100%;height:auto;border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.bf-aq-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.bf-aq-leg{display:inline-flex;align-items:center;margin-right:var(--cds-gap-lg)}
 .bf-aq-sub{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-lg) 0 var(--cds-gap-xs)}
 .bf-card-nota{margin:auto 0 0;font-size:11.5px;color:var(--color-fg-muted)}
 .bf-err{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
@@ -850,58 +852,64 @@ dash.draw('aquec', (el) => {
   const p2 = BF.loc.format('.2%'), p1 = BF.loc.format('.1%');
   const sec = (tit, nota) => { const s = h('section', 'bf-sec'); s.append(h('h2', null, tit)); if (nota) s.append(h('p', 'bf-note', nota)); el.append(s); return s; };
   const card = (tit, val, nota) => { const c = h('div', 'bf-card'); c.append(h('h3', null, tit), h('p', 'bf-aq-num', val)); if (nota) c.append(h('p', 'bf-card-nota', nota)); return c; };
-  const tabela = (cols, rows, totLabel) => {
+  const tabela = (cols, rows, totLabel, cor) => {
     const w = h('div', 'bf-tablewrap'); const t = h('table', 'bf-table'); const th = h('thead'); const tr = h('tr');
-    cols.forEach(([c]) => tr.append(h('th', null, c))); th.append(tr); const tb = h('tbody');
-    rows.forEach((r) => { const x = h('tr'); if (totLabel && r[cols[0][1]] === totLabel) x.style.fontWeight = '600'; cols.forEach(([, f, fmt]) => { const v = r[f]; x.append(BF.td(v == null ? '—' : (fmt ? fmt(v) : v))); }); tb.append(x); });
+    cols.forEach(([c], i) => { const x = h('th', null, c); if (cor && i > 0) BF.pinta(x, cor, 0.16); tr.append(x); }); th.append(tr); const tb = h('tbody');
+    if (cor) { th.style.borderTop = '3px solid ' + cor; }
+    rows.forEach((r) => { const x = h('tr'); const tot = totLabel && r[cols[0][1]] === totLabel; if (tot) x.style.fontWeight = '600'; cols.forEach(([, f, fmt], i) => { const v = r[f]; const td = BF.td(v == null ? '—' : (fmt ? fmt(v) : v)); if (cor && i > 0) BF.pinta(td, cor, tot ? 0.14 : 0.06); x.append(td); }); tb.append(x); });
     t.append(th, tb); w.append(t); return w;
   };
+  const sub = (txt, cor) => { const e = h('p', 'bf-aq-sub'); if (cor) { const dot = h('span', 'bf-aq-dot'); dot.style.background = cor; e.append(dot); } e.append(document.createTextNode(txt)); return e; };
+  const cM = BF.corMidia(), cC = BF.corCrm(), cL = (dash.colors || [])[1] || cM;
+  const acento = (c, cor) => { c.style.borderTop = '3px solid ' + cor; return c; };
   const inv = d.midia[d.midia.length - 1].investimento;
   // 1
   const s1 = sec('Fechamento do aquecimento (Esquenta, ' + base.periodo + ')', 'Leads das duas ações de Esquenta (banner no site e LP de aquecimento), sem contar duas vezes quem está nas duas listas. Investimento = campanhas de Esquenta nas plataformas de mídia.');
   const g1 = h('div', 'bf-aq-grid');
-  g1.append(card('Total de leads', BF.int(d.leads_total), d.leads_duplicados + ' pessoas estavam nas duas ações'), card('Investimento em mídia', BF.brl2(inv), d.midia.filter((m) => m.canal !== 'Total mídia').map((m) => m.canal.replace(' Ads', '')).join(', ')), card('Custo por lead', BF.brl2(inv / d.leads_total), 'Investimento ÷ total de leads'));
+  g1.append(acento(card('Total de leads', BF.int(d.leads_total), d.leads_duplicados + ' pessoas estavam nas duas ações'), cL), acento(card('Investimento em mídia', BF.brl2(inv), d.midia.filter((m) => m.canal !== 'Total mídia').map((m) => m.canal.replace(' Ads', '')).join(', ')), cM), acento(card('Custo por lead', BF.brl2(inv / d.leads_total), 'Investimento ÷ total de leads'), cM));
   s1.append(g1);
   // 2
   const bs = d.bases || {};
   const s2 = sec('Leads por base', 'Inline: visitantes sem cadastro. LP: cada lead cruzado com as bases de ativação e reativação do Insider (por Insider Id, UUID, e-mail e telefone). ' + d.leads_duplicados + ' pessoas se cadastraram nas duas ações.');
   const g2 = h('div', 'bf-aq-grid');
-  g2.append(card('Acesso sem cadastro', BF.int(bs.acesso_sem_cadastro), 'Inline no site'),
-            card('Clientes sem compra nos últimos 6 meses', BF.int(bs.reativacao), 'LP · base de reativação'),
-            card('Cadastro sem compra', BF.int(bs.ativacao), 'LP · base de ativação'),
-            card('Novos', BF.int(bs.novos), 'LP · sem cadastro no ERP ou com cadastro provisório'),
-            card('Já cadastrados, fora das bases', BF.int(bs.ja_cadastrados), 'LP · têm cadastro no ERP, mas não estavam nas bases de ativação ou reativação'));
+  g2.append(acento(card('Acesso sem cadastro', BF.int(bs.acesso_sem_cadastro), 'Inline no site'), cC),
+            acento(card('Clientes sem compra nos últimos 6 meses', BF.int(bs.reativacao), 'LP · base de reativação'), cL),
+            acento(card('Cadastro sem compra', BF.int(bs.ativacao), 'LP · base de ativação'), cL),
+            acento(card('Novos', BF.int(bs.novos), 'LP · sem cadastro no ERP ou com cadastro provisório'), cL),
+            acento(card('Já cadastrados, fora das bases', BF.int(bs.ja_cadastrados), 'LP · têm cadastro no ERP, mas não estavam nas bases de ativação ou reativação'), cL));
+  const lg = h('p', 'bf-note'); lg.style.marginTop = 'var(--cds-gap-sm)'; [['Inline (CRM)', cC], ['LP de aquecimento', cL]].forEach(([t, c]) => { const sp = h('span', 'bf-aq-leg'); const dt = h('span', 'bf-aq-dot'); dt.style.background = c; sp.append(dt, document.createTextNode(t)); lg.append(sp); }); s2.append(lg);
   s2.append(g2);
   const n2 = h('p', 'bf-note', 'Acompanhamento até a compra: ' + BF.int(d.leads_erp) + ' leads têm cadastro no ERP; ' + BF.int(d.leads_compraram) + ' compraram pela loja virtual (' + p1(d.leads_compraram / d.leads_erp) + '), ' + BF.int(d.leads_compraram_esquenta) + ' no Esquenta e ' + BF.int(d.leads_compraram_black) + ' na Black.'); n2.style.marginTop = 'var(--cds-gap-sm)'; s2.append(n2);
   // 3
   const s3 = sec('LP de aquecimento', 'GA4 das LPs, páginas ' + d.lp_paginas + ', de ' + base.periodo + '.');
   const totLp = d.lp_origem.reduce((a, [, n]) => a + n, 0);
   const g3 = h('div', 'bf-aq-grid');
-  g3.append(card('Sessões na LP', BF.int(totLp)), card('Sessões na loja vindas da LP', BF.int(d.loja_da_lp.sessoes), BF.int(d.loja_da_lp.vendas) + ' vendas no GA4 (' + BF.brl(d.loja_da_lp.receita) + ')'));
+  g3.append(acento(card('Sessões na LP', BF.int(totLp)), cL), acento(card('Sessões na loja vindas da LP', BF.int(d.loja_da_lp.sessoes), BF.int(d.loja_da_lp.vendas) + ' vendas no GA4 (' + BF.brl(d.loja_da_lp.receita) + ')'), cL));
   s3.append(g3);
-  s3.append(h('p', 'bf-aq-sub', 'Sessões da LP por origem'));
-  s3.append(tabela([['Origem', 'origem'], ['Sessões', 'sessoes', BF.int], ['% das sessões', 'pct', p1]], d.lp_origem.map(([o, n]) => ({origem: o, sessoes: n, pct: n / totLp})).concat([{origem: 'Total', sessoes: totLp, pct: 1}]), 'Total'));
+  s3.append(sub('Sessões da LP por origem', cL));
+  s3.append(tabela([['Origem', 'origem'], ['Sessões', 'sessoes', BF.int], ['% das sessões', 'pct', p1]], d.lp_origem.map(([o, n]) => ({origem: o, sessoes: n, pct: n / totLp})).concat([{origem: 'Total', sessoes: totLp, pct: 1}]), 'Total', cL));
   // 4
   const s4 = sec('Métricas de mídia e CRM', 'Mídia: campanhas de Esquenta de cada plataforma. Leads (Meta) é o evento de cadastro do pixel, diferente do total de leads do Insider. Vendas = compras atribuídas por cada plataforma.');
-  s4.append(h('p', 'bf-aq-sub', 'Mídia por canal'));
-  s4.append(tabela([['Canal', 'canal'], ['Investimento', 'investimento', BF.brl2], ['Alcance', 'alcance', BF.int], ['Impressões', 'impressoes', BF.int], ['Cliques', 'cliques', BF.int], ['CPC', 'cpc', BF.brl2], ['CPM', 'cpm', BF.brl2], ['CTR', 'ctr', p2], ['Leads (Meta)', 'leads', BF.int], ['Vendas', 'vendas', BF.int]], d.midia.map((m) => Object.assign({}, m, {vendas: m.sem_tag ? null : m.vendas, leads: m.leads || null})), 'Total mídia'));
+  s4.append(sub('Mídia por canal', cM));
+  s4.append(tabela([['Canal', 'canal'], ['Investimento', 'investimento', BF.brl2], ['Alcance', 'alcance', BF.int], ['Impressões', 'impressoes', BF.int], ['Cliques', 'cliques', BF.int], ['CPC', 'cpc', BF.brl2], ['CPM', 'cpm', BF.brl2], ['CTR', 'ctr', p2], ['Leads (Meta)', 'leads', BF.int], ['Vendas', 'vendas', BF.int]], d.midia.map((m) => Object.assign({}, m, {vendas: m.sem_tag ? null : m.vendas, leads: m.leads || null})), 'Total mídia', cM));
   const nm = h('p', 'bf-note', 'O alcance do Meta soma as campanhas e pode contar a mesma pessoa mais de uma vez; o Google não informa alcance.' + (d.midia.some((m) => m.sem_tag) ? ' O TikTok não contabiliza venda porque as campanhas não têm tag de conversão.' : '') + (BF.praca === 'MC' ? ' A Programática do Esquenta não entra, porque o painel da Publya não separa os dias do aquecimento.' : ''));
   nm.style.marginTop = 'var(--cds-gap-sm)'; s4.append(nm);
-  s4.append(h('p', 'bf-aq-sub', 'CRM por canal'));
-  s4.append(tabela([['Canal', 'canal'], ['Envios', 'envios', BF.int], ['Disparos', 'disparos', BF.int], ['Alcance (entregues)', 'entregues', BF.int], ['Taxa de abertura', 'tx_abertura', p2], ['CTR', 'ctr', p2], ['CTOR', 'ctor', p1], ['Vendas', 'vendas', BF.int]], d.crm));
+  s4.append(sub('CRM por canal', cC));
+  s4.append(tabela([['Canal', 'canal'], ['Envios', 'envios', BF.int], ['Disparos', 'disparos', BF.int], ['Alcance (entregues)', 'entregues', BF.int], ['Taxa de abertura', 'tx_abertura', p2], ['CTR', 'ctr', p2], ['CTOR', 'ctor', p1], ['Vendas', 'vendas', BF.int]], d.crm, null, cC));
   const nc = h('p', 'bf-note', 'Pela Insider. E-mails de aquecimento de 06 a 20/11 (bases de ativação e reativação), web push de 06/11 e app pushes de 07 a 14/11. E-mail: abertura = abertura de usuário, CTR = cliques ÷ entregues, CTOR = cliques ÷ aberturas. App push: abertura = toque na notificação, que já é o clique.');
   nc.style.marginTop = 'var(--cds-gap-sm)'; s4.append(nc);
-  s4.append(h('p', 'bf-aq-sub', 'Melhores criativos'));
+  s4.append(sub('Melhores criativos'));
   const gb = h('div', 'bf-aq-best');
   const e = d.melhor_email, m = d.melhor_midia;
   const ce = h('div', 'bf-card'); ce.append(h('h3', null, 'E-mail'), h('p', null, (e.assunto ? '“' + e.assunto + '”' : e.nome) + ' (' + e.data + ')'), h('p', 'bf-card-nota', e.nome), h('p', 'bf-card-nota', BF.int(e.entregues) + ' entregues · abertura ' + p2(e.tx_abertura) + ' · ' + BF.int(e.cliques) + ' cliques · CTOR ' + p1(e.ctor) + ' · ' + BF.int(e.vendas) + (e.vendas === 1 ? ' venda' : ' vendas')));
   const cm = h('div', 'bf-card'); cm.append(h('h3', null, 'Mídia (' + m.canal + ')'), h('p', null, m.nome), h('p', 'bf-card-nota', BF.brl2(m.investimento) + ' · ' + BF.int(m.leads) + ' leads (' + BF.brl2(m.cpl) + ' por lead) · ' + BF.int(m.cliques) + ' cliques · ' + BF.int(m.vendas) + (m.vendas === 1 ? ' venda' : ' vendas')));
+  ce.style.borderLeft = '4px solid ' + cC; cm.style.borderLeft = '4px solid ' + cM; BF.pinta(ce, cC, 0.06); BF.pinta(cm, cM, 0.06);
   gb.append(ce, cm); s4.append(gb);
   // 5
   const il = d.inline || {};
   const s5 = sec('Inline: acessos x cadastros', 'Banner inline no site para visitantes sem cadastro, de ' + (il.periodo || base.periodo) + ', pelo relatório da Insider.');
   const g5 = h('div', 'bf-aq-grid');
-  g5.append(card('Acessos (exibições)', BF.int(il.impressoes)), card('Cliques', BF.int(il.cliques), 'CTR ' + p1(il.cliques / il.impressoes)), card('Cadastros', BF.int(il.leads), p1(il.leads / il.impressoes) + ' de quem viu o banner · ' + p1(il.leads / il.cliques) + ' de quem clicou'));
+  g5.append(acento(card('Acessos (exibições)', BF.int(il.impressoes)), cC), acento(card('Cliques', BF.int(il.cliques), 'CTR ' + p1(il.cliques / il.impressoes)), cC), acento(card('Cadastros', BF.int(il.leads), p1(il.leads / il.impressoes) + ' de quem viu o banner · ' + p1(il.leads / il.cliques) + ' de quem clicou'), cC));
   s5.append(g5);
   if (il.imagem) { const fig = h('figure', 'bf-aq-fig'); const img = document.createElement('img'); img.src = il.imagem; img.alt = 'Exemplo do banner inline no site, no celular'; img.loading = 'lazy'; fig.append(img, h('figcaption', 'bf-card-nota', 'Exemplo do inline no site (celular)')); s5.append(fig); }
   // 6

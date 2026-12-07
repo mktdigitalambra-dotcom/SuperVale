@@ -6102,6 +6102,10 @@ const BLACK = {
      ins:['A base de premiação abriu 3,28%, abaixo dos 4,19% da semana anterior.','O disparo de <b>últimas horas</b> foi para 99 mil pessoas com abertura de 1,58% e 25 conversões.','A <b>ação de saldo</b> converteu 3,6 vendas por mil entregas, o melhor recorte da praça. Reativação sem visita ficou bem abaixo do Minas Cap (10 conversões).','O recorte <b>sem abertura de e-mail</b> abriu entre 0,07% e 0,31%, com 1 venda em 65 mil entregas.','No web push, o gatilho de <b>intenção de saída</b> teve CTR de 2,76% contra 0,92% dos disparos da base.']}]}
 };
 
+// ===== SAFRAS: recompra de clientes novos no ano (Power BI / Viware) =====
+// Atualizar semanalmente com o arquivo de safras que a Fernanda envia. rows: [safra, clientes, recompra sem+1 (pessoas), sem+1 %, sem+1 online %, sem+2 %, sem+3 %]; null = ainda não fechou. bl = índice da safra Black.
+const SAFRA = {"ext": "07/12/2026", "ate": "06/12/2026", "mc": {"ed": "ed. 548 a R$ 5 · seguinte ed. 549 a R$ 20 (sorteio 06/12)", "med": 18.1, "bk": {"pes": 716, "tit": 929}, "rows": [["04–10/10", 1610, 292, 18.1, 18.0, 13.6, 12.5], ["11–17/10", 1773, 329, 18.6, 18.4, 14.6, 13.5], ["18–24/10", 1378, 241, 17.5, 17.5, 13.9, 13.4], ["25–31/10", 1468, 291, 19.8, 19.7, 16.0, 13.6], ["01–07/11", 1702, 279, 16.4, 16.4, 13.5, 28.5], ["08–14/11", 1674, 329, 19.7, 19.6, 30.9, 12.0], ["15–21/11", 1803, 677, 37.5, 37.1, 13.4, null], ["22–29/11", 12196, 716, 5.9, 5.8, null, null]]}, "sm": {"ed": "ed. 464 a R$ 5 · seguinte ed. 465 a R$ 20 (sorteio 06/12)", "med": 19.5, "bk": {"pes": 244, "tit": 314}, "rows": [["04–10/10", 498, 110, 22.1, 21.3, 18.3, 15.3], ["11–17/10", 562, 116, 20.6, 20.5, 13.9, 14.9], ["18–24/10", 439, 74, 16.9, 16.2, 16.6, 13.2], ["25–31/10", 393, 80, 20.4, 20.1, 16.3, 16.8], ["01–07/11", 561, 99, 17.6, 17.6, 14.3, 25.7], ["08–14/11", 518, 114, 22.0, 21.8, 34.7, 15.4], ["15–21/11", 573, 225, 39.3, 38.7, 17.5, null], ["22–29/11", 3081, 244, 7.9, 7.9, null, null]]}, "sv": {"ed": "ed. 455 a R$ 5 · seguinte ed. 456 a R$ 20 (sorteio 06/12)", "med": 23.3, "bk": {"pes": 126, "tit": 160}, "rows": [["04–10/10", 372, 77, 20.7, 20.2, 17.5, 13.4], ["11–17/10", 469, 122, 26.0, 25.4, 19.2, 13.4], ["18–24/10", 437, 89, 20.4, 20.1, 16.7, 16.0], ["25–31/10", 379, 94, 24.8, 24.5, 24.8, 23.5], ["01–07/11", 392, 95, 24.2, 24.0, 22.7, 27.8], ["08–14/11", 465, 130, 28.0, 28.0, 34.0, 14.6], ["15–21/11", 491, 183, 37.3, 36.5, 16.1, null], ["22–29/11", 1431, 126, 8.8, 8.5, null, null]]}};
+
 function rBlack(){
   var el=document.getElementById('black-content'); if(!el) return;
   var B=BLACK[cap]; if(!B){ el.innerHTML=''; return; }
@@ -6159,6 +6163,50 @@ function rBlack(){
     o+='<div style="margin-top:10px;font-size:10.5px;line-height:1.6;color:#4a4840">'+ins.map(function(t){return '• '+t;}).join('<br>')+'</div>';
     o+='</div>';
   });
+  // SAFRA-CARD
+  var SF=SAFRA[cap];
+  if(SF){
+    var R=SF.rows, bl=R.length-1; R.forEach(function(r,i){ if(r[0].indexOf('22–29/11')===0) bl=i; });
+    var rb=R[bl], tpp=SF.bk.pes?SF.bk.tit/SF.bk.pes:0;
+    var pc1=function(v){ return v==null?'':v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%'; };
+    var cell=function(v,isBk,isRow){
+      if(v==null) return '<td style="text-align:right;color:#c9c6bd">aguardando</td>';
+      var a=Math.min(v/40,1), bg='rgba('+(isBk?'216,90,48':'29,158,117')+','+(0.08+a*0.42).toFixed(2)+')';
+      return '<td style="text-align:right;font-weight:'+(isRow?'800':'600')+';background:'+bg+'">'+pc1(v)+(isBk?' <span title="semana da Black" style="font-size:9px">🖤</span>':'')+'</td>';
+    };
+    o+='<div class="card">';
+    o+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap"><span style="display:inline-block;background:#1a1916;color:#fff;font-size:10px;font-weight:700;padding:2px 9px;border-radius:99px">Safras pós-Black</span>'
+      +'<span style="font-size:11px;color:#636057">Recompra de clientes novos no ano · '+SF.ed+'</span>'
+      +'<span style="margin-left:auto;font-size:9.5px;color:#888780">Power BI · compras até '+SAFRA.ate+'</span></div>';
+    o+='<div style="font-size:10.5px;color:#636057;margin-bottom:10px;line-height:1.5">Quantos dos clientes que fizeram a primeira compra de 2026 em cada semana voltaram a comprar nas semanas seguintes. Inclui novos clientes e reativados (sem compra em 2026 antes da safra).</div>';
+    var nb=0; [rb[5],rb[6]].forEach(function(v){ if(v!=null) nb++; });
+    o+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'
+      +kpi('Clientes da safra Black',n(rb[1]),'primeira compra de 2026 na Black')
+      +kpi('Voltaram na semana +1',pc1(rb[3]),n(rb[2])+' pessoas · '+n(SF.bk.tit)+' títulos')
+      +kpi('Safra normal, semana +1',pc1(SF.med),'média das safras de 04/10 a 07/11')
+      +kpi('Títulos por quem voltou',tpp.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),'na semana +1')
+      +kpi('Semanas acompanhadas',String(1+nb)+' de 3','+2 e +3 entram nos próximos envios')+'</div>';
+    o+='<div style="overflow-x:auto"><table style="table-layout:auto;font-size:11px"><thead><tr><th>Safra (1ª compra 2026)</th><th style="text-align:right">Clientes</th><th style="text-align:right">Voltaram sem. +1</th><th style="text-align:right">Semana +1</th><th style="text-align:right">Sem. +1 online</th><th style="text-align:right">Semana +2</th><th style="text-align:right">Semana +3</th></tr></thead><tbody>';
+    R.forEach(function(r,i){
+      var isRow=(i===bl);
+      o+='<tr'+(isRow?' style="outline:2px solid #1a1916;outline-offset:-2px"':'')+'><td style="white-space:nowrap;font-weight:'+(isRow?'800':'600')+'">'+r[0]+(isRow?' · Black':'')+'</td>'
+        +'<td style="text-align:right">'+n(r[1])+'</td><td style="text-align:right">'+n(r[2])+'</td>'
+        +cell(r[3],i+1===bl,isRow)+'<td style="text-align:right;color:#636057">'+pc1(r[4])+'</td>'
+        +cell(r[5],i+2===bl,isRow)+cell(r[6],i+3===bl,isRow)+'</tr>';
+    });
+    o+='</tbody></table></div>';
+    o+='<div style="font-size:9.5px;color:#888780;margin-top:6px">🖤 semana da Black (22 a 29/11): por isso a semana +1 da safra 15–21/11, a +2 da 08–14/11 e a +3 da 01–07/11 sobem. Semanas de domingo a sábado. Online = recompra pela loja virtual.</div>';
+    var x=(rb[3]?SF.med/rb[3]:0);
+    var si=[];
+    si.push('Na semana seguinte à Black, '+pc1(rb[3])+' da safra Black voltou a comprar, cerca de '+x.toLocaleString('pt-BR',{maximumFractionDigits:1})+' vezes menos que uma safra normal ('+pc1(SF.med)+'). Entraram com título a R$ 5 e a edição seguinte custou R$ 20.');
+    var nm=R.slice(0,5), avgN=nm.reduce(function(a,r){return a+r[2];},0)/nm.length;
+    si.push('Em volume, ainda é mais gente: '+n(rb[2])+' pessoas voltaram, contra cerca de '+n(Math.round(avgN))+' por semana numa safra normal.');
+    var r15=R[bl-1]; if(r15) si.push('A Black também reativou quem tinha entrado antes: a safra '+r15[0]+' teve '+pc1(r15[3])+' de recompra justamente na semana da Black.');
+    si.push('Quase toda a recompra acontece pela loja virtual: dos '+pc1(rb[3])+' que voltaram, '+pc1(rb[4])+' compraram online.');
+    if(nb<2) si.push('Próximos passos: acompanhar as semanas +2 e +3 da safra Black (sorteios de 13/12 e 20/12).');
+    o+='<div style="margin-top:10px;font-size:10.5px;line-height:1.6;color:#4a4840">'+si.map(function(t){return '• '+t;}).join('<br>')+'</div>';
+    o+='</div>';
+  }
   el.innerHTML=o;
 }
 
@@ -7091,7 +7139,7 @@ document.body.style.setProperty('--cap-col','#E30613');
 
 
 <div id="t-black" class="sec">
-  <div class="src"><span>🖤 <strong>Esquenta e Black Friday 2026</strong> — MC e SV com as duas fases · SM só Black Friday</span><span class="upd">✓ Atualizado em 30/11/2026</span></div>
+  <div class="src"><span>🖤 <strong>Esquenta e Black Friday 2026</strong> — MC e SV com as duas fases · SM só Black Friday · safras pós-Black</span><span class="upd">✓ Atualizado em 07/12/2026</span></div>
   <div id="black-content"></div>
 </div>
 

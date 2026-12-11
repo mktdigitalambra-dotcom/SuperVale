@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Farol de Atingimento — Super Vale</title>
+<title>Farol de Atingimento — Grupo Caps</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --navy-deep:#081729; --navy-mid:#0F2547; --navy-panel:#122F53; --navy-line:#1E3F70;
     --ivory:#EFE9DD; --ivory-dim:#B9C2D4; --slate:#7C8CA6;
-    --gold:#ff7c07; --gold-bright:#fdc300;
+    --gold:#fdc300; --gold-bright:#86b13c; --glow:253,195,0;
     --burgundy:#8F1241; --burgundy-bright:#D14567;
     --amber:#D98A2B; --green:#39A876; --green-bright:#5FD8A2;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
   body{
-    background:radial-gradient(ellipse 900px 500px at 15% -10%, rgba(255,124,7,0.10), transparent 60%),
+    background:radial-gradient(ellipse 900px 500px at 15% -10%, rgba(var(--glow),0.10), transparent 60%),
       linear-gradient(180deg, var(--navy-deep) 0%, var(--navy-mid) 55%, #0A1D38 100%);
     color:var(--ivory); font-family:'Inter',sans-serif; min-height:100vh; padding:28px 20px 60px;
   }
@@ -26,7 +26,7 @@
   h1{font-family:'Poppins',sans-serif;font-weight:900;font-size:clamp(22px,4vw,32px);line-height:1.1;margin:0 0 6px;letter-spacing:-0.01em;}
   .subhead{color:var(--ivory-dim);font-size:13.5px;margin:0 0 22px;max-width:66ch;}
   .note-box{
-    background:rgba(255,124,7,0.08); border:1px solid rgba(255,124,7,0.30); border-radius:10px;
+    background:rgba(var(--glow),0.08); border:1px solid rgba(var(--glow),0.30); border-radius:10px;
     padding:10px 14px; font-size:12.5px; color:var(--ivory-dim); margin-bottom:14px;
   }
   .weight-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--ivory-dim);margin-bottom:22px;}
@@ -107,6 +107,13 @@
   .track-list li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
   .track-list li:last-child{border-bottom:none;}
   .track-list b{font-family:'IBM Plex Mono',monospace;color:var(--ivory);font-weight:600;white-space:nowrap;}
+  .track-list li.tr{display:grid;grid-template-columns:1fr 90px 90px 80px;gap:12px;align-items:center;}
+  .track-list li.tr-head{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--slate);padding-top:0;}
+  .track-list .num{font-family:'IBM Plex Mono',monospace;text-align:right;white-space:nowrap;}
+  .track-list .old{color:var(--slate);}
+  .track-list .var{font-family:'IBM Plex Mono',monospace;font-weight:600;text-align:right;white-space:nowrap;font-size:12px;}
+  .track-list .var.good{color:var(--green-bright);} .track-list .var.bad{color:var(--burgundy-bright);} .track-list .var.neutral{color:var(--ivory-dim);}
+  @media(max-width:600px){.track-list li.tr{grid-template-columns:1fr 70px 70px 64px;gap:6px;font-size:11.5px;}}
   .foot-note{font-size:11px;color:var(--slate);margin-top:22px;text-align:center;}
   .reset-link{color:var(--slate);cursor:pointer;text-decoration:underline;}
   .reset-link:hover{color:var(--burgundy-bright);}
@@ -121,12 +128,17 @@
   .timeline-empty{font-size:12px;color:var(--slate);}
   .timeline-nodate{font-size:12px;color:var(--ivory-dim);margin-top:14px;padding-top:12px;border-top:1px solid var(--navy-line);}
   .timeline-nodate b{color:var(--gold);}
+  .brand-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px;}
+  .brand-tab{background:transparent;border:1px solid var(--navy-line);color:var(--ivory-dim);padding:8px 16px;border-radius:999px;font-size:12.5px;}
+  .brand-tab:hover{border-color:var(--gold);color:var(--ivory);}
+  .brand-tab.active{background:var(--gold);border-color:var(--gold);color:#241505;}
 </style>
 </head>
 <body>
 <div class="wrap">
   <p class="eyebrow">Grupo Caps · growth &amp; performance</p>
-  <h1>Farol de Atingimento — Super Vale</h1>
+  <h1>Farol de Atingimento — <span id="brandName">Minas Cap</span></h1>
+  <div class="brand-tabs" id="brandTabs" style="display:none"></div>
   <div class="note-box">Ações condicionais (fora do controle direto do time) aparecem marcadas — você pode excluí-las do cálculo enquanto não forem aplicáveis.</div>
   <div class="weight-legend">
     <span><span class="sw" style="background:#7C8CA6"></span>Peso 1 — baixo</span>
@@ -150,11 +162,11 @@
               <stop id="gradStop2" offset="100%" stop-color="#F0A93B"/>
             </linearGradient>
             <radialGradient id="beamGrad" cx="0" cy="0.5" r="1">
-              <stop offset="0%" stop-color="#fdc300" stop-opacity="0.85"/>
-              <stop offset="100%" stop-color="#fdc300" stop-opacity="0"/>
+              <stop id="beamStop1" offset="0%" stop-color="#86b13c" stop-opacity="0.85"/>
+              <stop id="beamStop2" offset="100%" stop-color="#86b13c" stop-opacity="0"/>
             </radialGradient>
           </defs>
-          <ellipse cx="100" cy="405" rx="90" ry="10" fill="rgba(255,124,7,0.06)"/>
+          <ellipse cx="100" cy="405" rx="90" ry="10" fill="rgba(253,195,0,0.06)"/>
           <g fill="none" stroke="#33547F" stroke-width="2">
             <polygon points="55,405 145,405 145,392 55,392"/>
             <polygon points="82,125 118,125 138,392 62,392"/>
@@ -185,14 +197,12 @@
 
   <div class="panel">
     <p class="section-title">Bases da praça</p>
-    <div class="legend-grid"><div class="legend-col"><h4>Ativação</h4><ul><li>Usuários que acessam o site mas não realizaram cadastro — <b>272.210</b> <span class="src">(Insider)</span></li><li>Clientes que fizeram cadastro nos últimos 3 dias sem compra</li><li>Clientes com cadastro sem compra há mais de 30 dias</li></ul></div><div class="legend-col"><h4>Retenção</h4><ul><li>Clientes com compra em 2026 — <b>90.701</b> <span class="src">(ERP)</span></li><li>Base de clientes Norte com cadastro (com ID cliente) — <b>70.184</b> <span class="src">(Insider — Painel Minas Cap Norte)</span></li></ul></div><div class="legend-col"><h4>Reativação</h4><ul><li>Já compraram alguma vez na vida mas não compraram em 2026 — <b>118.966</b> <span class="src">(ERP)</span></li></ul></div></div>
-    <p class="cutoff-note">Data de corte dos volumes: 31/08/2026</p>
+    <div id="basesHolder"></div>
   </div>
 
   <div class="panel">
     <p class="section-title">Números para acompanhar</p>
-    <ul class="track-list"><li><span>Cadastros em 2026 sem compra</span><b>4.460</b></li><li><span>Já compraram alguma vez mas não compraram em 2026</span><b>115.512</b></li><li><span>Clientes com compra em 2026 (Power BI)</span><b>97.421</b></li></ul>
-    <p class="cutoff-note">Posição em 12/10/2026</p>
+    <div id="trackHolder"></div>
   </div>
 
   <div class="panel" id="krPanel"></div>
@@ -210,147 +220,163 @@
     <div id="timelineHolder"></div>
   </div>
 
-  <p class="foot-note">Valores de Super Vale atualizados em 12/10/2026. Alterações feitas aqui ficam salvas só neste navegador. <span class="reset-link" id="resetBtn">Restaurar valores publicados</span></p>
+  <p class="foot-note">Valores de <span id="footBrand">Minas Cap</span> atualizados em <span id="footDate">29/11/2026</span>. Alterações feitas aqui ficam salvas só neste navegador. <span class="reset-link" id="resetBtn">Restaurar valores publicados</span></p>
 </div>
 
 <script>
 const W_LOW=1, W_MED=2, W_HIGH=3;
-const activeBrand = "super-vale";
+let activeBrand = 'super-vale';
 const KR_DATA = {
-  "super-vale": {
-    "label": "Super Vale",
+  "minas-cap": {
+    "label": "Minas Cap",
     "pillars": [
       {
         "name": "Ativação",
         "krs": [
-          {
-            "id": "sv-a1",
-            "title": "Régua de estímulo ao cadastro (4% → 5%)",
-            "type": "numeric",
-            "direction": "up",
-            "baseline": 4,
-            "target": 5,
-            "unit": "%",
-            "deadline": "dez/26",
-            "defaultWeight": 3,
-            "note": "Ativação de clientes que acessam o site mas não realizam cadastro. Maior atrito: impacto dos usuários — sem dados de e-mail ou telefone, difícil impactar a base além do pop-up no site."
-          },
-          {
-            "id": "sv-a2",
-            "title": "Teste de novo canal (alcance e tráfego)",
-            "type": "deliverable",
-            "deadline": "set/26",
-            "defaultWeight": 1,
-            "note": "Teste em canais como programática, UOL, Globo, TikTok, entre outros, com foco em ampliar alcance e levar mais usuários pro site."
-          },
-          {
-            "id": "sv-a3",
-            "title": "Captação de revendedor virtual (canal)",
-            "type": "numeric",
-            "direction": "up",
-            "baseline": 3,
-            "target": 7,
-            "unit": "% do online",
-            "deadline": "out/26",
-            "defaultWeight": 1,
-            "note": "Ação com foco em aumentar vendas pelo canal revendedor virtual — hoje 3% do online, meta desejável de 7%."
-          },
-          {
-            "id": "sv-a4",
-            "title": "Ativação de vendas via WhatsApp (Pliqz)",
-            "type": "deliverable",
-            "deadline": "dez/26",
-            "defaultWeight": 1,
-            "conditional": true,
-            "note": "Converter clientes com cadastro sem compra via bot da Pliqz — venda pelo WhatsApp automática, apenas via PIX."
-          },
-          {
-            "id": "sv-a5",
-            "title": "Teste de conversão em cidades definidas",
-            "type": "deliverable",
-            "deadline": "nov/26",
-            "defaultWeight": 1,
-            "note": "Campanha nas cidades V. Conselheiro Pena, Itueta, Aimorés e Mantena (região Vale) e Unaí, Paracatu, Itacarambi e Bocaiúva (Norte), com foco em aumento de vendas."
-          },
-          {
-            "id": "sv-a6",
-            "title": "Teste de régua de onboarding com foco em conversão",
-            "type": "deliverable",
-            "deadline": "out/26",
-            "defaultWeight": 2,
-            "note": "Testar régua que impacta novos cadastros nos últimos 3 dias com foco em compra."
-          },
-          {
-            "id": "sv-a7",
-            "title": "Teste de régua — cadastros últimos 30 dias sem compra + saldo",
-            "type": "deliverable",
-            "deadline": "nov/26",
-            "defaultWeight": 3,
-            "note": "Avaliar conversão de clientes com cadastro mas sem compra, aplicando saldo para essa base."
-          },
-          {
-            "id": "sv-a8",
-            "title": "Aumentar 10pp base de compradores 2026 (90,7k → 99,8k)",
-            "type": "numeric",
-            "direction": "up",
-            "baseline": 90701,
-            "target": 99771,
-            "unit": " clientes",
-            "deadline": "dez/26",
-            "defaultWeight": 3,
-            "note": "Foco em aumentar volume a partir de ações voltadas a trazer novos clientes. Base: clientes com compra em 2026 (90.701 — ERP, corte 31/08)."
-          }
+          {"id":"mc-a1","title":"Régua de estímulo ao cadastro (4% → 5%)","type":"numeric","direction":"up","baseline":4,"target":5,"unit":"%","deadline":"dez/26","defaultWeight":3,"note":"Ativação de clientes que acessam o site mas não realizam cadastro. Maior atrito: impacto dos usuários — sem dados de e-mail ou telefone, difícil impactar a base além do pop-up no site."},
+          {"id":"mc-a2","title":"Teste de novo canal (alcance e tráfego)","type":"deliverable","deadline":"set/26","defaultWeight":1,"note":"Teste em canais como programática, UOL, Globo, TikTok, entre outros, com foco em ampliar alcance e levar mais usuários pro site."},
+          {"id":"mc-a3","title":"Ativação de vendas via WhatsApp (Pliqz)","type":"deliverable","deadline":"dez/26","defaultWeight":1,"conditional":true,"note":"Converter clientes com cadastro sem compra via bot da Pliqz — venda pelo WhatsApp automática, apenas via PIX."},
+          {"id":"mc-a4","title":"Teste de régua de onboarding com foco em conversão","type":"deliverable","deadline":"out/26","defaultWeight":2,"note":"Testar régua que impacta novos cadastros nos últimos 3 dias com foco em compra."},
+          {"id":"mc-a5","title":"Teste de régua — cadastros de 30 a 90 dias sem compra + saldo","type":"deliverable","deadline":"nov/26","defaultWeight":3,"note":"Avaliar conversão de clientes com cadastro mas sem compra, aplicando saldo para essa base."},
+          {"id":"mc-a6","title":"Aumentar 10pp base de compradores 2026 (326,9k → 359,7k)","type":"numeric","direction":"up","baseline":326985,"target":359683,"unit":" clientes","deadline":"dez/26","defaultWeight":3,"note":"Foco em aumentar volume a partir de ações voltadas a trazer novos clientes."}
         ]
       },
       {
         "name": "Retenção",
         "krs": [
-          {
-            "id": "sv-r1",
-            "title": "Aumentar ROAS de canais de conversão (2,7 → 3,5)",
-            "type": "numeric",
-            "direction": "up",
-            "baseline": 2.7,
-            "target": 3.5,
-            "unit": "x",
-            "deadline": "dez/26",
-            "defaultWeight": 3,
-            "note": "Aumentar retorno de investimento nos canais com foco em conversão (Meta, Google, WhatsApp etc.)."
-          },
-          {
-            "id": "sv-r2",
-            "title": "Aumentar 25% tráfego das cidades do Norte (27,3k → 34,2k)",
-            "type": "numeric",
-            "direction": "up",
-            "baseline": 27330,
-            "target": 34163,
-            "unit": " visitas/mês",
-            "deadline": "dez/26",
-            "defaultWeight": 3,
-            "note": "Média de tráfego mensal das cidades do Norte: 27.330. Meta: +25% de out a dez/26, com e-mail, web push e outras ações de CRM."
-          }
+          {"id":"mc-r1","title":"Aumentar ROAS de canais de conversão (10 → 12)","type":"numeric","direction":"up","baseline":10,"target":12,"unit":"x","deadline":"dez/26","defaultWeight":3,"note":"Aumentar retorno de investimento nos canais com foco em conversão (Meta, Google, WhatsApp etc.)."},
+          {"id":"mc-r2","title":"Teste de campanha com orçamento vitalício","type":"deliverable","deadline":"set/26","defaultWeight":1,"note":"Orçamento total definido e período fixo — os canais distribuem o investimento automaticamente conforme as melhores oportunidades de conversão.","conditional":true},
+          {"id":"mc-r3","title":"Reativar 10% dos clientes R$10 → R$15 (46.987 → 42.288)","type":"numeric","direction":"down","baseline":46987,"target":42288,"unit":" clientes","deadline":"dez/26","defaultWeight":3,"note":"Reengajar quem comprou na edição de R$10 e deixou de comprar na de R$15 (pós-virada, ed. 05/04) — saldo, cupons, WhatsApp e pesquisas de comportamento. Meta: reduzir esse grupo em 10%. Base em 12/10: 46.987 clientes (ERP)."}
         ]
       },
       {
         "name": "Reativação (Churn)",
         "krs": [
-          {
-            "id": "sv-c1",
-            "title": "Reduzir base dormente — reversão de 10pp (119k → 107k)",
-            "type": "numeric",
-            "direction": "down",
-            "baseline": 118966,
-            "target": 107069,
-            "unit": " clientes",
-            "deadline": "dez/26",
-            "defaultWeight": 3,
-            "note": "Estimular clientes que já compraram uma vez na vida mas não compraram em 2026. Black Friday, Natal e campanhas de saldo como oportunidade."
-          }
+          {"id":"mc-c1","title":"Reduzir base dormente — reversão de 10pp (808,9k → 728k)","type":"numeric","direction":"down","baseline":808972,"target":728075,"unit":" clientes","deadline":"dez/26","defaultWeight":3,"note":"Estimular clientes que já compraram uma vez na vida mas não compraram em 2026. Black Friday, Natal e campanhas de saldo como oportunidade."}
         ]
       }
     ]
+  },
+  "super-minas": {
+    "label": "Super Minas",
+    "pillars": [
+      {"name": "Ativação", "krs": [
+        {"id":"sm-a1","title":"Régua de estímulo ao cadastro (4% → 5%)","type":"numeric","direction":"up","baseline":4,"target":5,"unit":"%","deadline":"dez/26","defaultWeight":3,"note":"Ativação de clientes que acessam o site mas não realizam cadastro. Maior atrito: impacto dos usuários — sem dados de e-mail ou telefone, difícil impactar a base além do pop-up no site."},
+        {"id":"sm-a2","title":"Teste de novo canal (alcance e tráfego)","type":"deliverable","deadline":"set/26","defaultWeight":1,"note":"Teste em canais como programática, UOL, Globo, TikTok, entre outros, com foco em ampliar alcance e levar mais usuários pro site."},
+        {"id":"sm-a3","title":"Ativação de vendas via WhatsApp (Pliqz)","type":"deliverable","deadline":"dez/26","defaultWeight":1,"conditional":true,"note":"Converter clientes com cadastro sem compra via bot da Pliqz — venda pelo WhatsApp automática, apenas via PIX. <b style=\"color:var(--gold)\">Implementação para 2027</b> — excluída do cálculo deste ano."},
+        {"id":"sm-a4","title":"Teste de régua de onboarding com foco em conversão","type":"deliverable","deadline":"out/26","defaultWeight":2,"note":"Testar régua que impacta novos cadastros nos últimos 3 dias com foco em compra."},
+        {"id":"sm-a5","title":"Teste de régua — cadastros últimos 30 dias sem compra + saldo","type":"deliverable","deadline":"nov/26","defaultWeight":3,"note":"Avaliar conversão de clientes com cadastro mas sem compra, aplicando saldo para essa base."},
+        {"id":"sm-a6","title":"Aumentar 10pp base de compradores 2026 (134,1k → 147,5k)","type":"numeric","direction":"up","baseline":134138,"target":147552,"unit":" clientes","deadline":"dez/26","defaultWeight":3,"note":"Foco em aumentar volume a partir de ações voltadas a trazer novos clientes."}
+      ]},
+      {"name": "Retenção", "krs": [
+        {"id":"sm-r1","title":"Aumentar ROAS de canais de conversão (7,6 → 9)","type":"numeric","direction":"up","baseline":7.6,"target":9,"unit":"x","deadline":"dez/26","defaultWeight":3,"note":"Aumentar retorno de investimento nos canais com foco em conversão (Meta, Google, WhatsApp etc.)."},
+        {"id":"sm-r2","title":"Teste de campanha com orçamento vitalício","type":"deliverable","deadline":"set/26","defaultWeight":1,"note":"Orçamento total definido e período fixo — os canais distribuem o investimento automaticamente conforme as melhores oportunidades de conversão.","conditional":true},
+        {"id":"sm-r3","title":"Reativar 10% dos clientes R$10 → R$15 (15.122 → 13.610)","type":"numeric","direction":"down","baseline":15122,"target":13610,"unit":" clientes","deadline":"dez/26","defaultWeight":3,"note":"Reengajar quem comprou na edição de R$10 e deixou de comprar na de R$15 (pós-virada, ed. 05/04) — saldo, cupons, WhatsApp e pesquisas de comportamento. Meta: reduzir esse grupo em 10%. Base em 12/10: 15.122 clientes (ERP)."}
+      ]},
+      {"name": "Reativação (Churn)", "krs": [
+        {"id":"sm-c1","title":"Reduzir base dormente — reversão de 10pp (213,8k → 193,4k)","type":"numeric","direction":"down","baseline":213790,"target":193400,"unit":" clientes","deadline":"dez/26","defaultWeight":3,"note":"Estimular clientes que já compraram uma vez na vida mas não compraram em 2026. Black Friday, Natal e campanhas de saldo como oportunidade."}
+      ]}
+    ]
+  },
+  "super-vale": {
+    "label": "Super Vale",
+    "pillars": [
+      {"name": "Ativação", "krs": [
+        {"id":"sv-a1","title":"Régua de estímulo ao cadastro (4% → 5%)","type":"numeric","direction":"up","baseline":4,"target":5,"unit":"%","deadline":"dez/26","defaultWeight":3,"note":"Ativação de clientes que acessam o site mas não realizam cadastro. Maior atrito: impacto dos usuários — sem dados de e-mail ou telefone, difícil impactar a base além do pop-up no site."},
+        {"id":"sv-a2","title":"Teste de novo canal (alcance e tráfego)","type":"deliverable","deadline":"set/26","defaultWeight":1,"note":"Teste em canais como programática, UOL, Globo, TikTok, entre outros, com foco em ampliar alcance e levar mais usuários pro site."},
+        {"id":"sv-a3","title":"Captação de revendedor virtual (canal) — 3% → 7% do online","type":"deliverable","deadline":"out/26","defaultWeight":1,"note":"Ação com foco em aumentar vendas pelo canal revendedor virtual — base 3% do online, meta desejável de 7%. Histórico: 3,8% (31/08) · 3,6% (12/10) · meta batida (29/11)."},
+        {"id":"sv-a4","title":"Ativação de vendas via WhatsApp (Pliqz)","type":"deliverable","deadline":"dez/26","defaultWeight":1,"conditional":true,"note":"Converter clientes com cadastro sem compra via bot da Pliqz — venda pelo WhatsApp automática, apenas via PIX."},
+        {"id":"sv-a5","title":"Teste de conversão em cidades definidas","type":"deliverable","deadline":"nov/26","defaultWeight":1,"note":"Campanha nas cidades V. Conselheiro Pena, Itueta, Aimorés e Mantena (região Vale) e Unaí, Paracatu, Itacarambi e Bocaiúva (Norte), com foco em aumento de vendas."},
+        {"id":"sv-a6","title":"Teste de régua de onboarding com foco em conversão","type":"deliverable","deadline":"out/26","defaultWeight":2,"note":"Testar régua que impacta novos cadastros nos últimos 3 dias com foco em compra."},
+        {"id":"sv-a7","title":"Teste de régua — cadastros últimos 30 dias sem compra + saldo","type":"deliverable","deadline":"nov/26","defaultWeight":3,"note":"Avaliar conversão de clientes com cadastro mas sem compra, aplicando saldo para essa base."},
+        {"id":"sv-a8","title":"Aumentar 10pp base de compradores 2026 (90,7k → 99,8k)","type":"numeric","direction":"up","baseline":90701,"target":99771,"unit":" clientes","deadline":"dez/26","defaultWeight":3,"note":"Foco em aumentar volume a partir de ações voltadas a trazer novos clientes. Base: clientes com compra em 2026 (90.701 — ERP, corte 31/08)."}
+      ]},
+      {"name": "Retenção", "krs": [
+        {"id":"sv-r1","title":"Aumentar ROAS de canais de conversão (2,7 → 3,5)","type":"numeric","direction":"up","baseline":2.7,"target":3.5,"unit":"x","deadline":"dez/26","defaultWeight":3,"note":"Aumentar retorno de investimento nos canais com foco em conversão (Meta, Google, WhatsApp etc.)."},
+        {"id":"sv-r2","title":"Aumentar 25% tráfego das cidades do Norte (27,3k → 34,2k)","type":"numeric","direction":"up","baseline":27330,"target":34163,"unit":" visitas/mês","deadline":"dez/26","defaultWeight":3,"note":"Média de tráfego mensal das cidades do Norte: 27.330. Meta: +25% de out a dez/26, com e-mail, web push e outras ações de CRM."},
+        {"id":"sv-r3","title":"Teste de campanha com orçamento vitalício","type":"deliverable","deadline":"set/26","defaultWeight":1,"conditional":true,"note":"Orçamento total definido e período fixo — os canais distribuem o investimento automaticamente conforme as melhores oportunidades de conversão."}
+      ]},
+      {"name": "Reativação (Churn)", "krs": [
+        {"id":"sv-c1","title":"Reduzir base dormente — reversão de 10pp (119k → 107k)","type":"numeric","direction":"down","baseline":118966,"target":107069,"unit":" clientes","deadline":"dez/26","defaultWeight":3,"note":"Estimular clientes que já compraram uma vez na vida mas não compraram em 2026. Black Friday, Natal e campanhas de saldo como oportunidade."}
+      ]}
+    ]
   }
 };
+
+function trackList(rows, d1='12/10', d2='29/11'){
+  const f = n => n.toLocaleString('pt-BR');
+  const items = rows.map(([label,a,b,good])=>{
+    const pct = (b-a)/a*100;
+    const arrow = pct>0 ? '▲' : (pct<0 ? '▼' : '■');
+    const cls = pct===0 ? 'neutral' : (((pct>0)===(good==='up')) ? 'good' : 'bad');
+    const txt = (pct>0?'+':'') + pct.toFixed(1).replace('.',',') + '%';
+    return `<li class="tr"><span>${label}</span><span class="num old">${f(a)}</span><b class="num">${f(b)}</b><span class="var ${cls}">${arrow} ${txt}</span></li>`;
+  }).join('');
+  return `<ul class="track-list"><li class="tr tr-head"><span></span><span class="num">${d1}</span><span class="num">${d2}</span><span class="num">Variação</span></li>${items}</ul>
+    <p class="cutoff-note">Variação de ${d1}/2026 para ${d2}/2026 · verde = movimento favorável, vermelho = desfavorável</p>`;
+}
+
+const BRAND_INFO = {
+  "minas-cap": {
+    accent:"#fdc300", accent2:"#86b13c", glow:"253,195,0",
+    bases:`<div class="legend-grid"><div class="legend-col"><h4>Ativação</h4><ul><li>Usuários que acessam o site mas não realizaram cadastro — <b>1.482.657</b> <span class="src">(Insider)</span></li><li>Clientes que fizeram cadastro nos últimos 3 dias sem compra</li><li>Clientes com cadastro sem compra há mais de 30 dias</li></ul></div><div class="legend-col"><h4>Retenção</h4><ul><li>Clientes com compra em 2026 — <b>326.985</b> <span class="src">(ERP)</span></li><li>Compraram na edição de R$10 e deixaram de comprar na de R$15 — <b>média 24.638</b> <span class="src">(ERP)</span></li></ul></div><div class="legend-col"><h4>Reativação</h4><ul><li>Já compraram alguma vez na vida mas não compraram em 2026 — <b>808.972</b> <span class="src">(ERP)</span></li></ul></div></div>
+    <p class="cutoff-note">Data de corte dos volumes: 31/08/2026</p>`,
+    track: trackList([
+      ['Novos cadastros',58350,68912,'up'],
+      ['Cadastros em 2026 sem compra',12129,13000,'up'],
+      ['Compravam na edição de R$10 e deixaram de comprar pós virada para a de R$15 (ed. 05/04)',46987,43810,'down'],
+      ['Já compraram alguma vez mas não compraram em 2026',796608,524470,'down'],
+      ['Clientes com compra em 2026 (Power BI)',345238,378570,'up']
+    ])
+  },
+  "super-minas": {
+    accent:"#e30613", accent2:"#f9ae00", glow:"227,6,19",
+    bases:`<div class="legend-grid"><div class="legend-col"><h4>Ativação</h4><ul><li>Usuários que acessam o site mas não realizaram cadastro — <b>630.361</b> <span class="src">(Insider)</span></li><li>Clientes que fizeram cadastro nos últimos 3 dias sem compra</li><li>Clientes com cadastro sem compra há mais de 30 dias</li></ul></div><div class="legend-col"><h4>Retenção</h4><ul><li>Clientes com compra em 2026 — <b>134.138</b> <span class="src">(ERP)</span></li><li>Compraram na edição de R$10 e deixaram de comprar na de R$15 — <b>média 18.000</b> <span class="src">(ERP)</span></li></ul></div><div class="legend-col"><h4>Reativação</h4><ul><li>Já compraram alguma vez na vida mas não compraram em 2026 — <b>213.790</b> <span class="src">(ERP)</span></li></ul></div></div>
+    <p class="cutoff-note">Data de corte dos volumes: 31/08/2026</p>`,
+    track: trackList([
+      ['Novos cadastros',30019,35044,'up'],
+      ['Cadastros em 2026 sem compra',3572,3969,'up'],
+      ['Compravam na edição de R$10 e deixaram de comprar pós virada para a de R$15 (ed. 05/04)',15122,10947,'down'],
+      ['Já compraram alguma vez mas não compraram em 2026',208814,172527,'down'],
+      ['Clientes com compra em 2026 (Power BI)',140907,151530,'up']
+    ])
+  },
+  "super-vale": {
+    accent:"#ff7c07", accent2:"#fdc300", glow:"255,124,7",
+    bases:`<div class="legend-grid"><div class="legend-col"><h4>Ativação</h4><ul><li>Usuários que acessam o site mas não realizaram cadastro — <b>272.210</b> <span class="src">(Insider)</span></li><li>Clientes que fizeram cadastro nos últimos 3 dias sem compra</li><li>Clientes com cadastro sem compra há mais de 30 dias</li></ul></div><div class="legend-col"><h4>Retenção</h4><ul><li>Clientes com compra em 2026 — <b>90.701</b> <span class="src">(ERP)</span></li><li>Base de clientes Norte com cadastro (com ID cliente) — <b>70.184</b> <span class="src">(Insider — Painel Minas Cap Norte)</span></li></ul></div><div class="legend-col"><h4>Reativação</h4><ul><li>Já compraram alguma vez na vida mas não compraram em 2026 — <b>118.966</b> <span class="src">(ERP)</span></li></ul></div></div>
+    <p class="cutoff-note">Data de corte dos volumes: 31/08/2026</p>`,
+    track: trackList([
+      ['Novos cadastros',37775,43620,'up'],
+      ['Cadastros em 2026 sem compra',4460,4946,'up'],
+      ['Já compraram alguma vez mas não compraram em 2026',115512,98183,'down'],
+      ['Clientes com compra em 2026 (Power BI)',97421,106098,'up']
+    ])
+  }
+};
+
+function applyBrand(){
+  const info = BRAND_INFO[activeBrand], label = KR_DATA[activeBrand].label;
+  const root = document.documentElement.style;
+  root.setProperty('--gold', info.accent);
+  root.setProperty('--gold-bright', info.accent2);
+  root.setProperty('--glow', info.glow);
+  document.getElementById('brandName').textContent = label;
+  document.getElementById('footBrand').textContent = label;
+  document.getElementById('footDate').textContent = SEEDS[activeBrand].updated;
+  document.getElementById('basesHolder').innerHTML = info.bases;
+  document.getElementById('trackHolder').innerHTML = info.track;
+  document.getElementById('beamStop1').setAttribute('stop-color', info.accent2);
+  document.getElementById('beamStop2').setAttribute('stop-color', info.accent2);
+  document.title = 'Farol de Atingimento — ' + label;
+  document.getElementById('brandTabs').innerHTML = Object.keys(KR_DATA).map(k=>
+    `<button class="brand-tab ${k===activeBrand?'active':''}" data-brand="${k}">${KR_DATA[k].label}</button>`).join('');
+  document.querySelectorAll('.brand-tab').forEach(b=> b.onclick = ()=>{
+    if(b.dataset.brand===activeBrand) return;
+    activeBrand = b.dataset.brand;
+    try{ history.replaceState(null,'','#'+activeBrand); }catch(e){}
+    renderAll();
+  });
+}
 
 const MONTH_IDX = {jan:1,fev:2,mar:3,abr:4,mai:5,jun:6,jul:7,ago:8,set:9,out:10,nov:11,dez:12};
 const MONTH_LABEL = ['','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
@@ -374,7 +400,7 @@ function monthlyPacing(krDef){
   if(baseline==null || target==null) return null;
   const endMonth = parseDeadlineMonth(krDef.deadline);
   if(!endMonth) return null;
-  const startMonth = 7; // início do 2º semestre (jul/26)
+  const startMonth = 7;
   if(endMonth < startMonth) return null;
   const steps = endMonth - startMonth + 1;
   const pts = [];
@@ -404,9 +430,13 @@ const els = {
   resetBtn: document.getElementById('resetBtn'),
 };
 
-const SEED_VERSION = "2026-10-12";
-const SEED = {"krState": {"sv-a1": {"value": 2.7}, "sv-a2": {"done": true}, "sv-a3": {"value": 3.6}, "sv-a6": {"done": true}, "sv-a8": {"value": 96979}, "sv-r1": {"value": 4.6}, "sv-r2": {"value": 29989}, "sv-c1": {"value": 115512}}, "history": [{"date": "2026-10-12", "pct": 61.9206034955429}]};
-function seedState(){ return JSON.parse(JSON.stringify({seedVersion:SEED_VERSION, krState:SEED.krState, history:SEED.history})); }
+const SEED_VERSION = "2026-11-29-v2";
+const SEEDS = {
+  "minas-cap": {"updated": "29/11/2026", "krState": {"mc-a1": {"value": 2.8}, "mc-a2": {"done": true}, "mc-a3": {"done": true}, "mc-a4": {"done": true}, "mc-a6": {"value": 378570}, "mc-r1": {"value": 7.7}, "mc-r2": {"done": true}, "mc-r3": {"value": 43810}, "mc-c1": {"value": 524470}}, "history": [{"date": "2026-10-12", "pct": 32.6369}, {"date": "2026-11-29", "pct": 56.6448}]},
+  "super-minas": {"updated": "29/11/2026", "krState": {"sm-a1": {"value": 2.4}, "sm-a2": {"done": true}, "sm-a3": {"excluded": true}, "sm-a4": {"done": true}, "sm-a6": {"value": 151530}, "sm-r1": {"value": 6.2}, "sm-r2": {"done": true}, "sm-r3": {"value": 10947}, "sm-c1": {"value": 172527}}, "history": [{"date": "2026-10-12", "pct": 27.1574}, {"date": "2026-11-29", "pct": 59.0909}]},
+  "super-vale": {"updated": "29/11/2026", "krState": {"sv-a1": {"value": 3.8}, "sv-a2": {"done": true}, "sv-a3": {"done": true}, "sv-a6": {"done": true}, "sv-a8": {"value": 106098}, "sv-r1": {"value": 4.5}, "sv-r2": {"value": 34993}, "sv-r3": {"done": true}, "sv-c1": {"value": 98183}}, "history": [{"date": "2026-10-12", "pct": 44.4597}, {"date": "2026-11-29", "pct": 68.0}]}
+};
+function seedState(brand){ const S = SEEDS[brand||activeBrand]; return JSON.parse(JSON.stringify({seedVersion:SEED_VERSION, krState:S.krState, history:S.history})); }
 function storageKey(brand){ return `farol-okr:${brand}`; }
 function emptyState(){ return seedState(); }
 
@@ -437,7 +467,7 @@ async function loadBrand(brand){
     const raw = await storeGet(storageKey(brand));
     if(raw){ const p = JSON.parse(raw); if(p && p.seedVersion===SEED_VERSION) st = p; }
   }catch(e){}
-  cache[brand] = st || seedState();
+  cache[brand] = st || seedState(brand);
   return cache[brand];
 }
 async function saveBrand(brand){
@@ -460,7 +490,7 @@ function krProgress(krDef, krState){
   const target = krDef.editableRange ? krState.target : krDef.target;
   if(krDef.type==='threshold'){
     if(krState.value==null || krState.value==='' || !target) return null;
-    return Math.max(0, Math.min((Number(krState.value)/target)*100, 150));
+    return Math.max(0, Math.min((Number(krState.value)/target)*100, 100));
   }
   if(baseline==null || baseline==='' || target==null || target==='' || krState.value==null || krState.value===''){
     return null;
@@ -469,7 +499,7 @@ function krProgress(krDef, krState){
   let range = krDef.direction==='up' ? (t-b) : (b-t);
   if(range<=0) return null;
   let raw = krDef.direction==='up' ? (v-b)/range : (b-v)/range;
-  return Math.max(0, Math.min(raw*100, 150));
+  return Math.max(0, Math.min(raw*100, 100));
 }
 function statusFor(pct){
   if(pct===null) return {label:'SEM DADOS', color:'#7C8CA6'};
@@ -494,8 +524,10 @@ function computeOverall(brandKey, state){
       const st = getKRState(state, kr.id);
       const p = krProgress(kr, st);
       const w = getWeight(kr, st);
-      if(p===null){ if(!st.excluded) pendingCount++; }
-      else { sumWP += p*w; sumW += w; pSumWP += p*w; pSumW += w; }
+      if(st.excluded) return;
+      if(p===null) pendingCount++;
+      const pv = p===null ? 0 : p;
+      sumWP += pv*w; sumW += w; pSumWP += pv*w; pSumW += w;
     });
     pillarResults.push({name:pillar.name, avg: pSumW>0 ? pSumWP/pSumW : null});
   });
@@ -509,7 +541,7 @@ function renderLighthouse(overall, pendingCount){
   els.statusLabel.style.setProperty('--st-color', st.color);
   els.pctReadout.style.setProperty('--st-color', overall===null ? '#EFE9DD' : st.color);
   els.pctReadout.innerHTML = (overall===null ? '—' : Math.round(overall*10)/10) + '<span> % do bônus</span>';
-  els.pendingNote.textContent = pendingCount>0 ? `${pendingCount} ação${pendingCount>1?'ões':''} sem apuração ainda` : '';
+  els.pendingNote.textContent = pendingCount>0 ? `${pendingCount} ${pendingCount>1?'ações pendentes contam':'ação pendente conta'} como 0% · cada meta vale no máximo 100%` : 'Cada meta vale no máximo 100%';
 
   const clamped = overall===null ? 0 : Math.max(0, Math.min(overall,130));
   const fillRatio = Math.min(clamped,100)/100;
@@ -527,7 +559,7 @@ function renderLighthouse(overall, pendingCount){
   const lit = overall!==null && overall>=70;
   els.beamGroup.style.opacity = lit ? Math.min(0.35+(overall-70)/130, 0.9) : 0;
   els.beamGroup.style.animation = lit ? 'spin 6s linear infinite' : 'none';
-  els.lanternDot.setAttribute('fill', lit ? '#fdc300' : '#33547F');
+  els.lanternDot.setAttribute('fill', lit ? BRAND_INFO[activeBrand].accent2 : '#33547F');
 }
 
 function renderPillarBars(pillarResults){
@@ -564,7 +596,7 @@ function renderKRPanel(brandKey, state){
     pillar.krs.forEach(kr=>{
       const st = getKRState(state, kr.id);
       const progress = krProgress(kr, st);
-      const pct = progress===null ? '—' : Math.round(progress*10)/10+'%';
+      const pct = progress===null ? (st.excluded ? '—' : '0%') : Math.round(progress*10)/10+'%';
       const pctColor = colorForPct(progress);
       const weight = getWeight(kr, st);
       const deadline = kr.deadline && kr.deadline!=='—' ? `<span>até ${kr.deadline}</span>` : '';
@@ -630,7 +662,7 @@ function renderKRPanel(brandKey, state){
     const p = krProgress(krDef, getKRState(state, krId));
     const row = el.closest('.kr-row');
     const pill = row.querySelector('.kr-progress-pill');
-    pill.textContent = p===null ? '—' : Math.round(p*10)/10+'%';
+    pill.textContent = p===null ? (getKRState(state, krId).excluded ? '—' : '0%') : Math.round(p*10)/10+'%';
     pill.style.color = colorForPct(p);
     if(kind==='done'){
       const lbl = row.querySelector('.kr-checkbox');
@@ -685,7 +717,7 @@ function renderChart(state){
   let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" style="overflow:visible;">`;
   svg += `<line x1="${pad}" y1="${goalY.toFixed(1)}" x2="${w-pad}" y2="${goalY.toFixed(1)}" stroke="#5FD8A2" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>`;
   svg += `<text x="${w-pad}" y="${(goalY-6).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#5FD8A2" opacity="0.7">100%</text>`;
-  svg += `<path d="${linePath}" fill="none" stroke="#ff7c07" stroke-width="2.5"/>`;
+  svg += `<path d="${linePath}" fill="none" stroke="${BRAND_INFO[activeBrand].accent}" stroke-width="2.5"/>`;
   pts.forEach(p=>{
     const color = colorForPct(p.pct);
     svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${color}" stroke="#0F2547" stroke-width="1.5"/>`;
@@ -750,6 +782,7 @@ function renderTimeline(){
 }
 
 async function renderAll(){
+  applyBrand();
   const state = await loadBrand(activeBrand);
   const {overall, pillarResults, pendingCount} = computeOverall(activeBrand, state);
   renderLighthouse(overall, pendingCount);
@@ -760,7 +793,7 @@ async function renderAll(){
 }
 
 els.resetBtn.onclick = async ()=>{
-  if(!confirm('Descartar alterações feitas neste navegador e voltar aos valores publicados (12/10/2026)?')) return;
+  if(!confirm('Descartar alterações feitas neste navegador e voltar aos valores publicados ('+SEEDS[activeBrand].updated+')?')) return;
   await storeDel(storageKey(activeBrand));
   cache[activeBrand] = seedState();
   renderAll();

@@ -6175,7 +6175,7 @@ const BLACK = {
 
 // ===== SAFRAS: recompra de clientes novos no ano (Power BI / Viware) =====
 // Atualizar semanalmente com o arquivo de safras que a Fernanda envia. rows: [safra, clientes, recompra sem+1 (pessoas), sem+1 %, sem+1 online %, sem+2 %, sem+3 %]; null = ainda não fechou. bl = índice da safra Black.
-const SAFRA = {"ext": "07/12/2026", "ate": "06/12/2026", "mc": {"ed": "ed. 548 a R$ 5 · seguinte ed. 549 a R$ 20 (sorteio 06/12)", "med": 18.1, "bk": {"pes": 716, "tit": 929}, "rows": [["04–10/10", 1610, 292, 18.1, 18.0, 13.6, 12.5], ["11–17/10", 1773, 329, 18.6, 18.4, 14.6, 13.5], ["18–24/10", 1378, 241, 17.5, 17.5, 13.9, 13.4], ["25–31/10", 1468, 291, 19.8, 19.7, 16.0, 13.6], ["01–07/11", 1702, 279, 16.4, 16.4, 13.5, 28.5], ["08–14/11", 1674, 329, 19.7, 19.6, 30.9, 12.0], ["15–21/11", 1803, 677, 37.5, 37.1, 13.4, null], ["22–29/11", 12196, 716, 5.9, 5.8, null, null]]}, "sm": {"ed": "ed. 464 a R$ 5 · seguinte ed. 465 a R$ 20 (sorteio 06/12)", "med": 19.5, "bk": {"pes": 244, "tit": 314}, "rows": [["04–10/10", 498, 110, 22.1, 21.3, 18.3, 15.3], ["11–17/10", 562, 116, 20.6, 20.5, 13.9, 14.9], ["18–24/10", 439, 74, 16.9, 16.2, 16.6, 13.2], ["25–31/10", 393, 80, 20.4, 20.1, 16.3, 16.8], ["01–07/11", 561, 99, 17.6, 17.6, 14.3, 25.7], ["08–14/11", 518, 114, 22.0, 21.8, 34.7, 15.4], ["15–21/11", 573, 225, 39.3, 38.7, 17.5, null], ["22–29/11", 3081, 244, 7.9, 7.9, null, null]]}, "sv": {"ed": "ed. 455 a R$ 5 · seguinte ed. 456 a R$ 20 (sorteio 06/12)", "med": 23.3, "bk": {"pes": 126, "tit": 160}, "rows": [["04–10/10", 372, 77, 20.7, 20.2, 17.5, 13.4], ["11–17/10", 469, 122, 26.0, 25.4, 19.2, 13.4], ["18–24/10", 437, 89, 20.4, 20.1, 16.7, 16.0], ["25–31/10", 379, 94, 24.8, 24.5, 24.8, 23.5], ["01–07/11", 392, 95, 24.2, 24.0, 22.7, 27.8], ["08–14/11", 465, 130, 28.0, 28.0, 34.0, 14.6], ["15–21/11", 491, 183, 37.3, 36.5, 16.1, null], ["22–29/11", 1431, 126, 8.8, 8.5, null, null]]}};
+const SAFRA = {"ext": "14/12/2026", "ate": "13/12/2026", "mc": {"ed": "ed. 548 a R$ 5 · seguinte ed. 549 a R$ 20 (sorteio 06/12)", "med": 18.1, "bk": {"pes": 716, "tit": 929}, "rows": [["04–10/10", 1610, 292, 18.1, 18.0, 13.6, 12.5], ["11–17/10", 1773, 329, 18.6, 18.4, 14.6, 13.5], ["18–24/10", 1378, 241, 17.5, 17.5, 13.9, 13.4], ["25–31/10", 1468, 291, 19.8, 19.7, 16.0, 13.6], ["01–07/11", 1702, 279, 16.4, 16.4, 13.5, 28.5], ["08–14/11", 1674, 329, 19.7, 19.6, 30.9, 12.0], ["15–21/11", 1803, 677, 37.5, 37.1, 13.4, null], ["22–29/11", 12196, 716, 5.9, 5.8, 4.9, null]], "bk2": {"pes": 597, "pct": 4.9, "ambas": 252, "ambas_pct": 2.1, "alguma": 1061, "alguma_pct": 8.7}}, "sm": {"ed": "ed. 464 a R$ 5 · seguinte ed. 465 a R$ 20 (sorteio 06/12)", "med": 19.5, "bk": {"pes": 244, "tit": 314}, "rows": [["04–10/10", 498, 110, 22.1, 21.3, 18.3, 15.3], ["11–17/10", 562, 116, 20.6, 20.5, 13.9, 14.9], ["18–24/10", 439, 74, 16.9, 16.2, 16.6, 13.2], ["25–31/10", 393, 80, 20.4, 20.1, 16.3, 16.8], ["01–07/11", 561, 99, 17.6, 17.6, 14.3, 25.7], ["08–14/11", 518, 114, 22.0, 21.8, 34.7, 15.4], ["15–21/11", 573, 225, 39.3, 38.7, 17.5, null], ["22–29/11", 3081, 244, 7.9, 7.9, 6.5, null]], "bk2": {"pes": 200, "pct": 6.5, "ambas": 87, "ambas_pct": 2.8, "alguma": 357, "alguma_pct": 11.6}}, "sv": {"ed": "ed. 455 a R$ 5 · seguinte ed. 456 a R$ 20 (sorteio 06/12)", "med": 23.3, "bk": {"pes": 126, "tit": 160}, "rows": [["04–10/10", 372, 77, 20.7, 20.2, 17.5, 13.4], ["11–17/10", 469, 122, 26.0, 25.4, 19.2, 13.4], ["18–24/10", 437, 89, 20.4, 20.1, 16.7, 16.0], ["25–31/10", 379, 94, 24.8, 24.5, 24.8, 23.5], ["01–07/11", 392, 95, 24.2, 24.0, 22.7, 27.8], ["08–14/11", 465, 130, 28.0, 28.0, 34.0, 14.6], ["15–21/11", 491, 183, 37.3, 36.5, 16.1, null], ["22–29/11", 1431, 126, 8.8, 8.5, 9.4, null]], "bk2": {"pes": 134, "pct": 9.4, "ambas": 55, "ambas_pct": 3.8, "alguma": 205, "alguma_pct": 14.3}}};
 
 function rBlack(){
   var el=document.getElementById('black-content'); if(!el) return;
@@ -6256,7 +6256,14 @@ function rBlack(){
       +kpi('Voltaram na semana +1',pc1(rb[3]),n(rb[2])+' pessoas · '+n(SF.bk.tit)+' títulos')
       +kpi('Safra normal, semana +1',pc1(SF.med),'média das safras de 04/10 a 07/11')
       +kpi('Títulos por quem voltou',tpp.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),'na semana +1')
-      +kpi('Semanas acompanhadas',String(1+nb)+' de 3','+2 e +3 entram nos próximos envios')+'</div>';
+      +kpi('Semanas acompanhadas',String(1+nb)+' de 3',nb>=2?'acompanhamento completo':(nb===1?'+3 entra no próximo envio':'+2 e +3 entram nos próximos envios'))+'</div>';
+    if(SF.bk2){ var B2=SF.bk2;
+      o+='<div style="font-size:10.5px;font-weight:700;color:#1a1916;margin:2px 0 6px">Safra Black · recompra nas duas semanas seguintes</div>';
+      o+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'
+        +kpi('Comprou na 1ª semana',n(rb[2])+' · '+pc1(rb[3]),'semana de 29/11 a 05/12')
+        +kpi('Comprou na 2ª semana',n(B2.pes)+' · '+pc1(B2.pct),'semana de 06 a 12/12')
+        +kpi('Comprou nas duas',n(B2.ambas)+' · '+pc1(B2.ambas_pct),'voltou nas duas semanas')
+        +kpi('Comprou em pelo menos uma',n(B2.alguma)+' · '+pc1(B2.alguma_pct),'da safra Black')+'</div>'; }
     o+='<div style="overflow-x:auto"><table style="table-layout:auto;font-size:11px"><thead><tr><th>Safra (1ª compra 2026)</th><th style="text-align:right">Clientes</th><th style="text-align:right">Voltaram sem. +1</th><th style="text-align:right">Semana +1</th><th style="text-align:right">Sem. +1 online</th><th style="text-align:right">Semana +2</th><th style="text-align:right">Semana +3</th></tr></thead><tbody>';
     R.forEach(function(r,i){
       var isRow=(i===bl);
@@ -6274,7 +6281,8 @@ function rBlack(){
     si.push('Em volume, ainda é mais gente: '+n(rb[2])+' pessoas voltaram, contra cerca de '+n(Math.round(avgN))+' por semana numa safra normal.');
     var r15=R[bl-1]; if(r15) si.push('A Black também reativou quem tinha entrado antes: a safra '+r15[0]+' teve '+pc1(r15[3])+' de recompra justamente na semana da Black.');
     si.push('Quase toda a recompra acontece pela loja virtual: dos '+pc1(rb[3])+' que voltaram, '+pc1(rb[4])+' compraram online.');
-    if(nb<2) si.push('Próximos passos: acompanhar as semanas +2 e +3 da safra Black (sorteios de 13/12 e 20/12).');
+    if(SF.bk2) si.push('Na segunda semana voltaram '+pc1(SF.bk2.pct)+' da safra Black. Somando as duas semanas, '+pc1(SF.bk2.alguma_pct)+' comprou pelo menos uma vez e '+pc1(SF.bk2.ambas_pct)+' comprou nas duas.');
+    if(nb<2) si.push(rb[5]!=null?'Próximo passo: acompanhar a semana +3 da safra Black (sorteio de 20/12).':'Próximos passos: acompanhar as semanas +2 e +3 da safra Black (sorteios de 13/12 e 20/12).');
     o+='<div style="margin-top:10px;font-size:10.5px;line-height:1.6;color:#4a4840">'+si.map(function(t){return '• '+t;}).join('<br>')+'</div>';
     o+='</div>';
   }

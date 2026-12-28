@@ -6535,26 +6535,36 @@ function rNatal(){
   });
   o+='</tbody></table></div>';
   o+=tabEm(N.rev,'Abertura da edição de Natal · domingo, 20/12 (resultado até 22/12)');
+  o+=wtNatal('esq');
   o+='<div style="margin-top:10px;font-size:10.5px;line-height:1.6;color:#4a4840">'+N.leitura.map(function(t){return '• '+t;}).join('<br>')+'</div>';
   o+='</div>';
-  el.innerHTML=wtNatal()+o;
+  el.innerHTML='<div class="ct2" style="margin:2px 0 8px;font-size:13px">1 · Esquenta</div>'+o+'<div class="ct2" style="margin:14px 0 8px;font-size:13px">2 · Edição de Natal</div>'+wtNatal();
 }
 // ===== WEB TEMPLATES DE NATAL =====
 const NATAL_WT = {"mc": {"itens": [{"g": "Natal", "n": "Cronômetro de Natal", "onde": "home e resultados", "exib": 23274, "cli": 1315, "conv": 130, "rev": 3250, "est": true}, {"g": "Natal", "n": "Raspadinha de Natal", "onde": "pop-up", "exib": 1294, "cli": 104, "conv": 7, "rev": 170, "est": true}, {"g": "Mini esquenta", "n": "Mini esquenta de Natal", "onde": "faixa no topo e banner na página", "exib": null, "cli": null, "conv": 30, "rev": 740, "est": true}], "leitura": ["O cronômetro de Natal foi o web template que mais vendeu no Minas Cap: cerca de 130 vendas e R$ 3,3 mil, com 5,7% de clique.", "A Raspadinha de Natal teve 8% de clique e cerca de 7 vendas.", "A faixa e o banner do mini esquenta trouxeram cerca de 30 vendas."]}, "sm": {"itens": [{"g": "Natal", "n": "Cronômetro de Natal", "onde": "home e resultados", "exib": 21379, "cli": 1177, "conv": 69, "rev": 2000}, {"g": "Natal", "n": "Indireta de Natal", "onde": "compartilhar por WhatsApp", "exib": 398, "cli": 111, "conv": 1, "rev": 20}, {"g": "Natal", "n": "Raspadinha de Natal", "onde": "pop-up", "exib": 119, "cli": 6, "conv": 0, "rev": 0}], "leitura": ["O cronômetro de Natal trouxe 69 vendas e R$ 2.000, com 5,5% de clique.", "A Indireta de Natal teve o maior clique da semana (27,9%), mas quem recebeu quase não chegou ao site: 8 visitas e 1 venda.", "A Raspadinha de Natal teve pouca exibição e nenhuma venda."]}, "sv": {"itens": [{"g": "Natal", "n": "Cronômetro de Natal", "onde": "home e resultados", "exib": 11604, "cli": 538, "conv": 18, "rev": 400}, {"g": "Natal", "n": "Indireta de Natal", "onde": "compartilhar por WhatsApp", "exib": 142, "cli": 19, "conv": 0, "rev": 0}, {"g": "Natal", "n": "Raspadinha de Natal", "onde": "pop-up", "exib": 82, "cli": 7, "conv": 0, "rev": 0}], "leitura": ["O cronômetro de Natal trouxe 18 vendas e R$ 400, com 4,6% de clique.", "A Indireta de Natal teve 13,4% de clique e nenhuma venda: 2 visitas chegaram ao site pelo compartilhamento.", "A Raspadinha de Natal teve pouca exibição e nenhuma venda."]}};
-function wtNatal(){
+function wtNatal(grp){
   var W=NATAL_WT[cap]; if(!W) return '';
+  var esq=(grp==='esq');
+  var L=W.itens.filter(function(x){ return esq?(x.g!=='Natal'):(x.g==='Natal'); });
+  if(!L.length) return '';
   var col=D[cap].col;
   var n=function(v){ return (v===null||v===undefined)?'—':v.toLocaleString('pt-BR'); };
-  var o='<div class="card" style="margin-bottom:.8rem"><div class="ct2">🎄 Web templates de Natal · 20 a 26/12</div>';
-  o+='<div class="nb" style="font-size:10.5px;margin-bottom:10px">Exibições e cliques pela Insider. Vendas e receita pelo GA4'+(cap==='mc'?' (no Minas Cap, estimadas como 85% dos inícios de finalização × R$ 25)':'')+'.</div>';
-  o+='<div style="overflow-x:auto"><table style="table-layout:auto;font-size:11px"><thead><tr><th>Ação</th><th>Template</th><th>Onde</th><th style="text-align:right">Exibições</th><th style="text-align:right">Cliques</th><th style="text-align:right">Clique</th><th style="text-align:right">Vendas</th><th style="text-align:right">Receita</th></tr></thead><tbody>';
-  W.itens.forEach(function(x){
+  var o='';
+  if(esq){ o+='<div class="ct2" style="margin-top:12px">Web templates do esquenta</div>'; }
+  else {
+    o+='<div class="card" style="margin-bottom:.8rem"><div class="ct2">🎄 Edição de Natal · web templates · 20 a 26/12</div>';
+    o+='<div class="nb" style="font-size:10.5px;margin-bottom:10px">Exibições e cliques pela Insider. Vendas e receita pelo GA4'+(cap==='mc'?' (no Minas Cap, estimadas como 85% dos inícios de finalização × R$ 25)':'')+'.</div>';
+  }
+  o+='<div style="overflow-x:auto"><table style="table-layout:auto;font-size:11px"><thead><tr><th>Template</th><th>Onde</th><th style="text-align:right">Exibições</th><th style="text-align:right">Cliques</th><th style="text-align:right">Clique</th><th style="text-align:right">Vendas</th><th style="text-align:right">Receita</th></tr></thead><tbody>';
+  L.forEach(function(x){
     var ctr=(x.exib&&x.cli!==null)?(x.cli/x.exib*100).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':'—';
-    o+='<tr><td>'+x.g+'</td><td style="font-weight:600">'+x.n+'</td><td>'+x.onde+'</td><td style="text-align:right">'+n(x.exib)+'</td><td style="text-align:right">'+n(x.cli)+'</td>'
+    o+='<tr><td style="font-weight:600">'+x.n+'</td><td>'+x.onde+'</td><td style="text-align:right">'+n(x.exib)+'</td><td style="text-align:right">'+n(x.cli)+'</td>'
       +'<td style="text-align:right;font-weight:700;color:'+col+'">'+ctr+'</td><td style="text-align:right">'+(x.est?'~':'')+n(x.conv)+'</td><td style="text-align:right">'+(x.est?'~':'')+'R$ '+n(x.rev)+'</td></tr>';
   });
   o+='</tbody></table></div>';
-  o+='<div style="margin-top:10px;font-size:10.5px;line-height:1.6;color:#4a4840">'+W.leitura.map(function(t){return '• '+t;}).join('<br>')+'</div></div>';
+  if(esq){ o+='<div class="nb" style="font-size:10px;margin-top:4px">Vendas e receita pelo GA4'+(cap==='mc'?', estimadas como 85% dos inícios de finalização × R$ 25':'')+'; o template não tem exibição separada na Insider.</div>'; return o; }
+  var lt=W.leitura.filter(function(t){ return t.indexOf('mini esquenta')<0; });
+  o+='<div style="margin-top:10px;font-size:10.5px;line-height:1.6;color:#4a4840">'+lt.map(function(t){return '• '+t;}).join('<br>')+'</div></div>';
   return o;
 }
 function rAll(){const sec=document.querySelector('.sec.on');if(!sec)return;const id=sec.id.replace('t-','');if(id==='fecho')rFecho();else if(id==='copy')rCopy();else if(id==='ed5')rEd5();else if(id==='base')rBaseOKR();else if(id==='metas')rMetas();else if(id==='recon')rRecon();else if(id==='testes')rTestes();else if(id==='diapais')rDiaPais();else if(id==='saldo')rSaldo();else if(id==='zap')rZap();else if(id==='black')rBlack();else if(id==='natal')rNatal();else if(id==='perf'){rRank();rWpAuto();}else rS(id);}
@@ -7374,7 +7384,7 @@ document.body.style.setProperty('--cap-col','#E30613');
 </div>
 
 <div id="t-natal" class="sec">
-  <div class="src"><span>🎄 <strong>Natal 2026</strong> — web templates da edição de Natal · Super Minas: esquenta do título de R$ 1 milhão · Minas Cap: mini esquenta</span><span class="upd">✓ Atualizado em 28/12/2026</span></div>
+  <div class="src"><span>🎄 <strong>Natal 2026</strong> — esquenta (Minas Cap: mini esquenta · Super Minas: título de R$ 1 milhão) e edição de Natal</span><span class="upd">✓ Atualizado em 28/12/2026</span></div>
   <div id="natal-content"></div>
 </div>
 
